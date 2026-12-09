@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="264" height="52" viewBox="0 0 264 52" role="img" aria-label="Download Folio for Mac">
+  <rect x="0.5" y="0.5" width="263" height="51" rx="25.5" fill="#F2EDE5" stroke="#FFFFFF" stroke-opacity="0.3"/>
+  <g fill="none" stroke="#1A1714" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" transform="translate(26 15)">
+    <path d="M11 1.5v14"/><path d="M5 10l6 6 6-6"/><path d="M2.5 21h17"/>
+  </g>
+  <text x="58" y="32.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif"
+        font-size="17" font-weight="650" fill="#1A1714">Download Folio for Mac</text>
+</svg>

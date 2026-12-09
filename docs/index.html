@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folio, your sales desk on your Mac</title>
+<meta name="description" content="Folio is an AI-assisted CRM and outreach assistant for the Mac, designed and built by Arthur Danzin. It reads your mail, files every conversation, drafts your replies and finds new people to write to. Nothing leaves without your OK.">
+<meta name="author" content="Arthur Danzin">
+<meta name="theme-color" content="#f8f6f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151311" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Folio, your sales desk on your Mac">
+<meta property="og:description" content="An AI-assisted CRM and outreach assistant for the Mac, designed and built by Arthur Danzin.">
+<meta property="og:url" content="https://thraur.github.io/folio-releases/">
+<meta property="og:image" content="https://thraur.github.io/folio-releases/images/social-preview.jpg">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1280">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/folio.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Mona Sans"; src: url("fonts/mona-sans-latin-wdth-normal.woff2") format("woff2");
+  font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; }
+@font-face { font-family: "Plex Mono"; src: url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+  font-weight: 400; font-display: swap; }
+
+:root {
+  --paper: #f8f6f1; --paper-2: #f1ede5; --sheet: #fffefb;
+  --ink: #201c17; --ink-2: #5e574e; --ink-3: #6c645a;
+  --rule: rgba(32, 28, 23, 0.08); --rule-2: rgba(32, 28, 23, 0.14);
+  --clay: #e0915e; --clay-deep: #c9733f; --clay-ink: #a85731; --clay-wash: rgba(224, 145, 94, 0.13);
+  --on-ink: #fbf9f4;
+  --glass: rgba(248, 246, 241, 0.72);
+  --amb-a: rgba(224, 145, 94, 0.18); --amb-b: rgba(109, 127, 145, 0.12);
+  --lift: 0 1px 1px rgba(32, 28, 23, 0.03), 0 2px 6px rgba(32, 28, 23, 0.05), 0 10px 28px -12px rgba(32, 28, 23, 0.16);
+  --shot: 0 40px 90px -40px rgba(32, 28, 23, 0.45), 0 0 0 0.5px rgba(32, 28, 23, 0.10);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --wide: "Mona Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: "Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #151311; --paper-2: #1a1815; --sheet: #1f1c19;
+    --ink: #f2ede5; --ink-2: #b6aea3; --ink-3: #958c81;
+    --rule: rgba(242, 237, 229, 0.08); --rule-2: rgba(242, 237, 229, 0.13);
+    --clay: #d9814f; --clay-deep: #e39466; --clay-ink: #eda67c; --clay-wash: rgba(217, 129, 79, 0.16);
+    --on-ink: #1a1714;
+    --glass: rgba(21, 19, 17, 0.7);
+    --amb-a: rgba(217, 129, 79, 0.13); --amb-b: rgba(120, 150, 190, 0.08);
+    --lift: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 30px -14px rgba(0, 0, 0, 0.6);
+    --shot: 0 40px 90px -30px rgba(0, 0, 0, 0.8), 0 0 0 0.5px rgba(242, 237, 229, 0.10);
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 var(--ui);
+  -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+::selection { background: var(--clay-wash); }
+:focus-visible { outline: 2px solid var(--clay); outline-offset: 3px; border-radius: 6px; }
+
+.ambient { position: fixed; inset: 0; pointer-events: none; z-index: -1;
+  background: radial-gradient(900px 700px at 8% -10%, var(--amb-a), transparent 70%),
+              radial-gradient(1000px 800px at 105% 110%, var(--amb-b), transparent 70%); }
+.wrap { width: min(1160px, 100% - 32px); margin: 0 auto; }
+
+/* top bar */
+.bar { position: sticky; top: 0; z-index: 10; backdrop-filter: saturate(1.6) blur(18px);
+  -webkit-backdrop-filter: saturate(1.6) blur(18px); background: var(--glass);
+  border-bottom: 0.5px solid transparent; transition: border-color 0.3s var(--ease); }
+.bar.scrolled { border-bottom-color: var(--rule-2); }
+.bar .wrap { display: flex; align-items: center; gap: 24px; height: 60px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--wide);
+  font-stretch: 120%; font-weight: 700; font-size: 19px; letter-spacing: -0.02em; }
+.brand img { width: 28px; height: 28px; }
+.bar nav { display: flex; gap: 22px; margin-left: auto; font-size: 14px; }
+.bar nav a { text-decoration: none; color: var(--ink-2); transition: color 0.16s var(--ease); }
+.bar nav a:hover { color: var(--ink); }
+
+.btn { display: inline-flex; align-items: center; gap: 9px; height: 44px; padding: 0 20px; border-radius: 999px;
+  font: 600 15px/1 var(--ui); text-decoration: none; white-space: nowrap;
+  transition: transform 0.18s var(--ease), background-color 0.18s var(--ease), box-shadow 0.18s var(--ease); }
+.btn svg { width: 17px; height: 17px; flex: none; }
+.btn.ink { background: var(--ink); color: var(--on-ink); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 8px 20px -10px rgba(32, 28, 23, 0.5); }
+.btn.ink:hover { transform: translateY(-1px); }
+.btn.ink:active { transform: translateY(0); }
+.btn.ghost { color: var(--ink); box-shadow: inset 0 0 0 1px var(--rule-2); }
+.btn.ghost:hover { background: var(--rule); }
+.btn.small { height: 34px; padding: 0 14px; font-size: 13.5px; }
+.btn.big { height: 54px; padding: 0 26px; font-size: 16.5px; }
+
+/* hero */
+.hero { padding: 88px 0 40px; text-align: center; }
+.eyebrow { font: 12px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3);
+  display: inline-flex; align-items: center; gap: 10px; }
+.eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--clay); }
+h1 { font-family: var(--wide); font-stretch: 118%; font-weight: 700; letter-spacing: -0.035em;
+  font-size: clamp(44px, 7.6vw, 96px); line-height: 0.98; margin: 22px auto 0; max-width: 11ch; }
+h1 em { font-style: normal; color: var(--clay-ink); }
+.lead { font-size: clamp(18px, 2vw, 21px); line-height: 1.5; color: var(--ink-2); max-width: 640px; margin: 26px auto 0; }
+.cta { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 34px; }
+.meta { margin-top: 16px; font: 12.5px/1.5 var(--mono); color: var(--ink-3); }
+.stage { margin: 64px auto 0; max-width: 1200px; }
+.stage img, .shot img { width: 100%; border-radius: 2.34% / 3.9%; box-shadow: var(--shot); }
+
+/* about strip */
+.about { padding: 72px 0 24px; }
+.about p { font-size: clamp(20px, 2.4vw, 26px); line-height: 1.45; letter-spacing: -0.01em; max-width: 860px;
+  margin: 0 auto; text-align: center; color: var(--ink-2); }
+.about p b { color: var(--ink); font-weight: 650; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 48px auto 0; max-width: 920px; }
+.stat { background: var(--sheet); border-radius: 18px; box-shadow: var(--lift); padding: 26px 24px; text-align: center; }
+.stat .n { font-family: var(--wide); font-stretch: 120%; font-weight: 700; font-size: 44px; letter-spacing: -0.03em; line-height: 1; }
+.stat .n.clay { color: var(--clay-ink); }
+.stat .l { margin-top: 10px; font-size: 14.5px; color: var(--ink-2); line-height: 1.4; }
+
+/* features */
+section { scroll-margin-top: 72px; }
+.section-head { text-align: center; padding: 110px 0 8px; }
+.section-head h2 { font-family: var(--wide); font-stretch: 118%; font-weight: 700; letter-spacing: -0.03em;
+  font-size: clamp(32px, 4.6vw, 54px); line-height: 1.04; margin: 16px 0 0; }
+.section-head p { color: var(--ink-2); max-width: 600px; margin: 16px auto 0; font-size: 18px; }
+.section-head p.pair { font-size: 15.5px; color: var(--ink-3); max-width: 560px; }
+.feature { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: center; padding: 64px 0; }
+.feature.flip { grid-template-columns: 7fr 5fr; }
+.feature.flip .copy { order: 2; }
+.copy .k { font: 12px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--clay-ink); }
+.copy h3 { font-family: var(--wide); font-stretch: 115%; font-weight: 700; letter-spacing: -0.025em;
+  font-size: clamp(26px, 3vw, 36px); line-height: 1.08; margin: 12px 0 0; }
+.copy p { color: var(--ink-2); margin: 16px 0 0; }
+.copy ul { margin: 18px 0 0; padding: 0; list-style: none; color: var(--ink-2); font-size: 15.5px; }
+.copy li { padding: 9px 0 9px 22px; position: relative; border-top: 1px solid var(--rule); }
+.copy li::before { content: ""; position: absolute; left: 2px; top: 18px; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--clay); }
+.globe-shot img { width: 100%; max-width: 440px; margin: 0 auto; border-radius: 3.57% / 3.81%; box-shadow: var(--shot); }
+
+.more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 24px 0 0; }
+.tile { background: var(--sheet); border-radius: 18px; box-shadow: var(--lift); padding: 24px; }
+.tile h4 { margin: 0; font-size: 16px; font-weight: 650; letter-spacing: -0.005em; }
+.tile p { margin: 8px 0 0; color: var(--ink-2); font-size: 15px; line-height: 1.5; }
+kbd { font: 12px/1 var(--mono); padding: 3px 6px; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--rule-2);
+  background: var(--paper-2); color: var(--ink); }
+
+/* built */
+.diagram img { width: 100%; border-radius: 2.545% / 4.67%; box-shadow: var(--shot); margin-top: 48px; }
+.parts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 24px; }
+.part { background: var(--sheet); border-radius: 18px; box-shadow: var(--lift); padding: 24px 26px; }
+.part .k { font: 11.5px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.part h4 { font-family: var(--wide); font-stretch: 112%; font-weight: 650; font-size: 19px; letter-spacing: -0.01em; margin: 6px 0 0; }
+.part p { margin: 8px 0 0; color: var(--ink-2); font-size: 15px; line-height: 1.55; }
+
+/* install */
+.install { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; counter-reset: step; }
+.step { background: var(--sheet); border-radius: 18px; box-shadow: var(--lift); padding: 26px; counter-increment: step; }
+.step::before { content: counter(step); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--clay-wash); color: var(--clay-ink); font: 600 14px/1 var(--mono); }
+.step h4 { margin: 16px 0 0; font-size: 17px; font-weight: 650; }
+.step p { margin: 8px 0 0; color: var(--ink-2); font-size: 15px; }
+.closing { text-align: center; padding: 56px 0 0; }
+.closing .meta { margin-top: 14px; }
+
+footer { margin-top: 120px; border-top: 1px solid var(--rule); padding: 36px 0 48px; color: var(--ink-3); font-size: 14px; }
+footer .wrap { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+footer img { width: 28px; height: 28px; }
+footer b { color: var(--ink); font-weight: 650; }
+footer .right { margin-left: auto; display: flex; gap: 18px; }
+footer a { text-decoration: none; color: var(--ink-2); }
+footer a:hover { color: var(--ink); }
+
+/* motion: things rise into place once, calmly; off when the system asks */
+.js .rise { opacity: 0; transform: translateY(22px); transition: opacity 0.7s var(--ease), transform 0.8s var(--ease); }
+.js .rise.in { opacity: 1; transform: none; }
+.js .stage.rise { transform: translateY(40px) scale(0.985); transition-duration: 0.9s, 1.1s; }
+.js .stage.rise.in { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .rise, .js .stage.rise { opacity: 1; transform: none; transition: none; }
+  .btn { transition: none; }
+}
+
+@media (max-width: 860px) {
+  .bar nav { display: none; }
+  .bar .btn { margin-left: auto; }
+  .hero { padding-top: 56px; }
+  .feature, .feature.flip { grid-template-columns: 1fr; gap: 28px; padding: 44px 0; }
+  .feature.flip .copy { order: 0; }
+  .stats, .more, .parts, .install { grid-template-columns: 1fr; }
+  .section-head { padding-top: 80px; }
+  footer .right { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("js");</script>
+<div class="ambient"></div>
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="images/folio.svg" alt="">Folio</a>
+    <nav aria-label="Sections">
+      <a href="#features">Features</a>
+      <a href="#built">How it's built</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/THRAUR/folio-releases/releases">Releases</a>
+    </nav>
+    <a class="btn ink small" href="https://github.com/THRAUR/folio-releases/releases/latest/download/Folio.dmg">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+      Download
+    </a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <div class="eyebrow rise"><i></i>A Mac app by Arthur Danzin</div>
+    <h1 class="rise">Your sales desk, <em>on your Mac.</em></h1>
+    <p class="lead rise">An AI-assisted CRM and outreach assistant. Folio reads your mail, files every conversation,
+      drafts your replies and finds new people to write to. Nothing leaves without your OK.</p>
+    <div class="cta rise">
+      <a class="btn ink big" href="https://github.com/THRAUR/folio-releases/releases/latest/download/Folio.dmg">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+        Download for Mac
+      </a>
+      <a class="btn ghost big" href="#built">How it's built</a>
+    </div>
+    <div class="meta rise">Apple silicon · macOS 14 or newer · about&nbsp;100&nbsp;MB</div>
+    <div class="stage rise">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="images/stage-dark.jpg">
+        <img src="images/stage.jpg" width="2400" height="1440" alt="Folio's Home page, with Ask Folio answering what needs you today: the three people waiting for an answer, then the steps due first.">
+      </picture>
+    </div>
+  </section>
+
+  <section class="about wrap">
+    <p class="rise"><b>Folio is a Mac app I designed and built.</b> It runs a salesperson's day by email: the inbox,
+      the replies, the follow-ups and the next people to write to.
+      I built it for my own work in business development, where it runs my outreach every day, then made it an app
+      anyone can install.</p>
+    <div class="stats">
+      <div class="stat rise"><div class="n">900+</div><div class="l">automated tests, down to a real mail round trip</div></div>
+      <div class="stat rise"><div class="n">30+</div><div class="l">releases, picked up by installed copies on their own</div></div>
+      <div class="stat rise"><div class="n clay">0</div><div class="l">servers and no account: your data stays on your Mac</div></div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="section-head wrap rise">
+      <div class="eyebrow"><i></i>What Folio does</div>
+      <h2>The busywork, done.<br>The decisions, yours.</h2>
+      <p>Agents sort, file, draft and research in the background. You open Folio to answer, approve and decide.</p>
+    </div>
+
+    <div class="feature wrap">
+      <div class="copy rise">
+        <div class="k">Inbox</div>
+        <h3>An inbox that sorts itself</h3>
+        <p>Newsletters, notifications, bounces and automatic replies are set aside. Every real email is filed into its
+          company and project, with what the person wants in one line.</p>
+        <ul>
+          <li>Then it is your call: reply, forward to a colleague, or no email needed.</li>
+          <li>Folio drafts what you chose, from the whole history of the deal.</li>
+          <li>Got something wrong? Say so in your own words, and it keeps the lesson.</li>
+        </ul>
+      </div>
+      <div class="shot rise"><picture><source media="(prefers-color-scheme: dark)" srcset="images/inbox-dark.jpg">
+        <img src="images/inbox.jpg" width="2200" height="1320" loading="lazy" alt="The Inbox: a client's email, what she wants in one line, the project it was filed in, and the choice to reply, forward or send nothing."></picture></div>
+    </div>
+
+    <div class="feature flip wrap">
+      <div class="copy rise">
+        <div class="k">Review</div>
+        <h3>Nothing leaves without your OK</h3>
+        <p>Every email Folio prepares waits in Review: one line per company, the most important person first.</p>
+        <ul>
+          <li>Written in the reader's language, with a preview in English.</li>
+          <li>Sent at the reader's morning, in their time zone.</li>
+          <li>Or copied with its look, to paste into a reply in your own mail app.</li>
+        </ul>
+      </div>
+      <div class="shot rise"><picture><source media="(prefers-color-scheme: dark)" srcset="images/review-dark.jpg">
+        <img src="images/review.jpg" width="2200" height="1320" loading="lazy" alt="Review: a first email drafted in Spanish for a prospect in Valencia, with Preview in English and Send at their morning beside it."></picture></div>
+    </div>
+
+    <div class="feature wrap">
+      <div class="copy rise">
+        <div class="k">Ask Folio</div>
+        <h3>Ask anything, in plain words</h3>
+        <p>"What needs me today?" "When did we last write to Lyon Warehouse?" "Draft a follow-up to Claire." Folio reads
+          your mail, projects and companies to answer.</p>
+        <ul>
+          <li>It can find, add, change and merge records, each change with an Undo.</li>
+          <li>Drop files or a whole folder on it: it says where each one goes, then files them.</li>
+        </ul>
+      </div>
+      <div class="shot rise"><picture><source media="(prefers-color-scheme: dark)" srcset="images/ask-dark.jpg">
+        <img src="images/ask.jpg" width="2200" height="1320" loading="lazy" alt="Ask Folio answering What needs me today: the three people waiting for an answer, then the steps due first."></picture></div>
+    </div>
+
+    <div class="feature flip wrap">
+      <div class="copy rise">
+        <div class="k">Find leads</div>
+        <h3>New people to write to</h3>
+        <p>Describe the companies you want in one sentence. Folio finds them, opens each website to check it is real,
+          and grades how well each fits, with a quote from their site as proof.</p>
+        <ul>
+          <li>Find people looks for the right contacts at companies you already have.</li>
+          <li>Every address is checked with its mail server before a first email is drafted.</li>
+        </ul>
+      </div>
+      <div class="shot rise"><picture><source media="(prefers-color-scheme: dark)" srcset="images/find-dark.jpg">
+        <img src="images/find.jpg" width="2200" height="1320" loading="lazy" alt="Find leads: warehouse integrators in Austria, Belgium and the Baltics, each with its website checked."></picture></div>
+    </div>
+
+    <div class="feature wrap">
+      <div class="copy rise">
+        <div class="k">Projects and next steps</div>
+        <h3>One file per deal, one next step per conversation</h3>
+        <p>Every deal gets a file: its stage, where it stands, your next move and why, the key moments and what you know.
+          Folio reads what you sent, what they answered and what your colleagues said, and tells you whose move it is.</p>
+      </div>
+      <div class="shot rise"><picture><source media="(prefers-color-scheme: dark)" srcset="images/project-dark.jpg">
+        <img src="images/project.jpg" width="2200" height="1320" loading="lazy" alt="A project file: the stage, where it stands, the next move with Write the email, key moments and meeting minutes."></picture></div>
+    </div>
+
+    <div class="feature flip wrap">
+      <div class="copy rise">
+        <div class="k">Home</div>
+        <h3>Your regions, on a globe</h3>
+        <p>Home sums up your day in one line, then what needs you, what was filed for you and your next steps, arranged
+          the way you like.</p>
+        <p>Your regions turn on a globe with the real day and night, lit where people are at work right now. As a region
+          passes in front, its pin rises with the time there.</p>
+      </div>
+      <div class="globe-shot rise"><picture><source media="(prefers-color-scheme: dark)" srcset="images/globe-dark.webp">
+        <img src="images/globe.webp" width="560" height="525" loading="lazy" alt="The globe of your regions turning slowly, lit where people are at work right now."></picture></div>
+    </div>
+
+    <div class="feature wrap">
+      <div class="copy rise">
+        <div class="k">Updates</div>
+        <h3>Folio updates itself</h3>
+        <p>Every few hours Folio looks for a new build here. It downloads it in resumable pieces, checks its fingerprint,
+          and installs it after your work day, when no email is leaving. What's new shows each change with a picture.</p>
+      </div>
+      <div class="shot rise"><picture><source media="(prefers-color-scheme: dark)" srcset="images/updates-dark.jpg">
+        <img src="images/updates.jpg" width="2200" height="1320" loading="lazy" alt="Folio's What's new screen, with Update now and Later."></picture></div>
+    </div>
+
+    <div class="wrap more">
+      <div class="tile rise"><h4>Meeting recordings</h4><p>Drop a recording. Folio hears it on your Mac, then files the minutes, the facts and a note, each with its Undo.</p></div>
+      <div class="tile rise"><h4>Calendar and KPIs</h4><p>A calendar filled from your email, and a chart of what you sent, what bounced, the replies and who is interested.</p></div>
+      <div class="tile rise"><h4>Notes</h4><p>Press <kbd>N</kbd> anywhere and jot it down. Folio gives it a title, a clean page and the right project.</p></div>
+      <div class="tile rise"><h4>Campaigns</h4><p>Follow-ups written when they are due, within your sending hours, stopped as soon as the person replies.</p></div>
+      <div class="tile rise"><h4>Sharing with a colleague</h4><p>Two Folios, one set of company data, through a folder locked with a password. Nobody is written to twice.</p></div>
+      <div class="tile rise"><h4>Keyboard first</h4><p><kbd>⌘K</kbd> finds anything, <kbd>?</kbd> asks Folio, <kbd>G</kbd> then a letter opens a page. Light and dark.</p></div>
+    </div>
+  </section>
+
+  <section id="built">
+    <div class="section-head wrap rise">
+      <div class="eyebrow"><i></i>How it's built</div>
+      <h2>Local first.<br>Any AI you like.</h2>
+      <p>A Python engine and a React interface inside a native Mac shell. There is no Folio server and no account.</p>
+      <p class="pair">Built with an AI coding assistant, Claude Code, as my pair programmer: I set what Folio does, how
+        it looks and the rules it follows.</p>
+    </div>
+    <div class="wrap diagram rise"><picture><source media="(prefers-color-scheme: dark)" srcset="images/how-its-built-dark.jpg">
+      <img src="images/how-its-built.jpg" width="2200" height="1200" loading="lazy" alt="How Folio is built: a Swift Mac app holding the React screens and the Python engine with SQLite, connected to your mailbox, your choice of AI, and the releases on GitHub."></picture></div>
+    <div class="wrap parts">
+      <div class="part rise"><div class="k">Engine</div><h4>Python, Flask, SQLite</h4><p>A JSON API with live updates, IMAP and SMTP. Background work (sorting, drafting, research, sending) runs as jobs kept in the database, so a restart loses nothing.</p></div>
+      <div class="part rise"><div class="k">Screens</div><h4>React, TypeScript, Vite</h4><p>Folio's own design system: paper, ink and clay, two themes, calm motion, one job per page.</p></div>
+      <div class="part rise"><div class="k">Mac app</div><h4>Swift</h4><p>The window, the Dock badge, notifications, the self-update swap, and speech recognition on the Mac for meeting recordings.</p></div>
+      <div class="part rise"><div class="k">AI</div><h4>One call, any provider</h4><p>Claude (a subscription through Claude Code, or a key), ChatGPT through Codex, Gemini, OpenRouter, or a model on the Mac. A model per kind of work, a daily budget, checked answers and a backup AI.</p></div>
+      <div class="part rise"><div class="k">Safety</div><h4>Your OK, your Mac</h4><p>Only this Mac can call the engine, and every change needs a header other websites cannot send. Keys stay in a private file. Every change the AI makes can be undone.</p></div>
+      <div class="part rise"><div class="k">Quality and shipping</div><h4>900+ tests, one script to ship</h4><p>Tests cover the rules, the whole demo flow, the API and a real mail round trip. One script builds the app and publishes it; installed copies update themselves.</p></div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="section-head wrap rise">
+      <div class="eyebrow"><i></i>Install</div>
+      <h2>Five minutes, once.</h2>
+      <p>Mac with Apple silicon (M1 or newer) and macOS 14 or newer.</p>
+    </div>
+    <div class="wrap install">
+      <div class="step rise"><h4>Download and drag</h4><p>Open Folio.dmg and drag Folio onto Applications.</p></div>
+      <div class="step rise"><h4>Open Anyway, once</h4><p>Folio is not from the App Store, so macOS asks once: System Settings, Privacy &amp; Security, Open Anyway.</p></div>
+      <div class="step rise"><h4>Try the demo</h4><p>A made-up company with clients and new emails arriving. Every picture on this page comes from it.</p></div>
+    </div>
+    <div class="closing wrap rise">
+      <a class="btn ink big" href="https://github.com/THRAUR/folio-releases/releases/latest/download/Folio.dmg">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+        Download Folio for Mac
+      </a>
+      <div class="meta">The install guide is on <a href="https://github.com/THRAUR/folio-releases/releases/latest">each release</a>.</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="images/folio.svg" alt="">
+    <span><b>Folio</b>, designed and built by Arthur Danzin. The source code is private; the builds are on GitHub.</span>
+    <span class="right"><a href="https://github.com/THRAUR">github.com/THRAUR</a><a href="https://github.com/THRAUR/folio-releases">This page on GitHub</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var bar = document.getElementById("bar");
+  var onScroll = function () { bar.classList.toggle("scrolled", window.scrollY > 8); };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  var items = document.querySelectorAll(".rise");
+  if (!("IntersectionObserver" in window)) { items.forEach(function (e) { e.classList.add("in"); }); return; }
+  var seen = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var el = e.target, sibs = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+      el.style.transitionDelay = Math.min(sibs, 5) * 60 + "ms";
+      el.classList.add("in");
+      seen.unobserve(el);
+    });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+  items.forEach(function (e) { seen.observe(e); });
+})();
+</script>
+</body>
+</html>

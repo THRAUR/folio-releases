@@ -1,12 +1,174 @@
-# Folio for Mac: downloads
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-dark.jpg">
+  <img src="docs/images/hero.jpg" alt="Folio, your sales desk on your Mac: an AI-assisted CRM and outreach assistant by Arthur Danzin. Folio's Home page with Ask Folio answering what needs you today.">
+</picture>
 
-**[Download Folio.dmg](https://github.com/THRAUR/folio-releases/releases/latest/download/Folio.dmg)** (the latest build)
+<p align="center">
+  <a href="https://github.com/THRAUR/folio-releases/releases/latest/download/Folio.dmg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/download-dark.svg"><img src="docs/images/download.svg" height="52" alt="Download Folio for Mac"></picture></a>
+</p>
 
-Folio is a sales desk with agents that read your mail. This page only holds its builds: each release has
-`Folio.dmg` and the install guide. Mac with Apple silicon (M1 or newer), macOS 14 or newer.
+<p align="center">
+  <sub>Mac with Apple silicon (M1 or newer), macOS 14 or newer. About 100 MB.</sub><br>
+  <a href="https://thraur.github.io/folio-releases/"><b>Website</b></a> ·
+  <a href="#what-folio-does">What it does</a> ·
+  <a href="#how-its-built">How it's built</a> ·
+  <a href="#install">Install</a> ·
+  <a href="https://github.com/THRAUR/folio-releases/releases">All builds</a>
+</p>
 
+<br>
+
+**Folio is a Mac app I designed and built: an AI-assisted CRM and outreach assistant for people who sell by email.**
+It reads your mail as it arrives, files every conversation into the right company and project, drafts your replies
+and follow-ups, and finds new people to write to. Every email waits for your OK before it leaves.
+
+I built it for my own work in business development, where it runs my outreach every day, then made it an app anyone
+can install.
+
+<table>
+  <tr>
+    <td align="center" width="33%"><h3>900+</h3><sub>automated tests, down to a real mail round trip</sub></td>
+    <td align="center" width="33%"><h3>30+</h3><sub>releases here, picked up by installed copies on their own</sub></td>
+    <td align="center" width="33%"><h3>0 servers</h3><sub>no account: your data stays on your Mac</sub></td>
+  </tr>
+</table>
+
+## What Folio does
+
+### An inbox that sorts itself
+
+Newsletters, notifications, bounces and automatic replies are set aside. Every real email is filed into its company
+and project, with what the person wants in one line. Then it is your call: reply, forward to a colleague, or no email
+needed. Folio drafts what you chose, written from the whole history of the deal.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/inbox-dark.jpg">
+  <img src="docs/images/inbox.jpg" alt="The Inbox: a client's email, what she wants in one line, the project it was filed in, and the choice to reply, forward or send nothing.">
+</picture>
+
+### Nothing leaves without your OK
+
+Every email Folio prepares waits in Review: one line per company, the most important person first. Read it, change
+it, preview it in English when it is written in the reader's own language, then send it at their morning, in their
+time zone.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/review-dark.jpg">
+  <img src="docs/images/review.jpg" alt="Review: a first email drafted in Spanish for a prospect in Valencia, with Preview in English and Send at their morning beside it.">
+</picture>
+
+### Ask Folio
+
+Ask in plain words: "What needs me today?", "When did we last write to Lyon Warehouse?", "Draft a follow-up to
+Claire". Folio reads your mail, projects and companies to answer, and it can find, add and change things for you.
+Every change it makes has an Undo. Drop files or a whole folder on it and it files them where they belong.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/ask-dark.jpg">
+  <img src="docs/images/ask.jpg" alt="Ask Folio answering What needs me today: the three people waiting for an answer, then the steps due first.">
+</picture>
+
+### New people to write to
+
+Describe the companies you want in one sentence. Folio finds them, opens each website to check it is real, and grades
+how well each one fits, with a quote from their site as proof. **Find people** then looks for the right contacts at
+companies you already have, checks every address with its mail server, and drafts a first email for each.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/find-dark.jpg">
+  <img src="docs/images/find.jpg" alt="Find leads: warehouse integrators in Austria, Belgium and the Baltics, each with its website checked and a line on what it does.">
+</picture>
+
+### One file per deal, one next step per conversation
+
+Every deal gets a file: its stage, where it stands, your next move and why, the key moments and what you know about
+the client. Folio reads what you sent, what they answered and what your colleagues said, and tells you whose move it
+is.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/project-dark.jpg">
+  <img src="docs/images/project.jpg" alt="A project file: the stage, where it stands, the next move with Write the email, key moments, what we know and meeting minutes.">
+</picture>
+
+### Your regions on a globe
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/globe-dark.webp">
+  <img src="docs/images/globe.webp" align="right" width="330" alt="The globe of your regions turning slowly, with the real day and night, lit where people are at work right now.">
+</picture>
+
+Home sums up your day in one line, then shows what needs you, what was filed for you and your next steps. You arrange
+it yourself, widget by widget.
+
+Your regions turn on a globe with the real day and night. Countries are lit where people are at work right now, and
+as a region passes in front, its pin rises with the time there.
+
+Around it: a **calendar** filled from your email, a **KPI chart** (sent, bounced, replies, interested), **notes** you
+jot with one key and Folio files for you, and **meeting recordings** heard on your Mac and turned into minutes.
+
+<br clear="right">
+
+### Folio updates itself
+
+Every few hours Folio looks at this page for a new build. It downloads it in resumable pieces, checks its fingerprint,
+and installs it after your work day, when no email is leaving. A **What's new** screen shows each change with a
+picture.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/updates-dark.jpg">
+  <img src="docs/images/updates.jpg" alt="Folio's What's new screen: Folio updates itself, with Update now and Later.">
+</picture>
+
+### And more
+
+- **Campaigns**: follow-ups written when they are due, within your sending hours, stopped as soon as the person replies.
+- **Sharing with a colleague**: two Folios, one set of company data, through a folder both Macs can open, locked with a
+  password. The first to write to a company keeps it, so nobody is written to twice.
+- **Do not contact**, **territories**, **filter sets**, **light and dark**, and a keyboard for everything
+  (`⌘K` to find anything, `?` to ask, `N` for a note, `G` then a letter to go to a page).
+- **Test mode** on every new copy: until you switch it off, every email goes to your own address.
+
+## How it's built
+
+Folio is local first: a Python engine and a React interface inside a native Mac shell. There is no Folio server and
+no account. Your mail, companies and projects stay in one database on your Mac.
+
+I built Folio with an AI coding assistant, Claude Code, as my pair programmer: I set what Folio does, how it looks and
+the rules it follows.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/how-its-built-dark.jpg">
+  <img src="docs/images/how-its-built.jpg" alt="How Folio is built: a Swift Mac app holding the React screens and the Python engine with SQLite, connected to your mailbox, your choice of AI, and this page's releases.">
+</picture>
+
+| Part | What it is |
+| --- | --- |
+| **Engine** | Python, Flask (a JSON API with live updates), SQLite, IMAP and SMTP. Background work (sorting, drafting, research, sending) runs as jobs kept in the database, so nothing is lost on a restart. |
+| **Screens** | React, TypeScript and Vite, on Folio's own design system: paper, ink and clay, two themes, calm motion. |
+| **Mac app** | A Swift shell around the engine: the window, the Dock badge, notifications, the self-update swap, and speech recognition on the Mac for meeting recordings. |
+| **AI** | One call for every provider: Claude (a subscription through Claude Code, or a key), ChatGPT through Codex, Gemini, OpenRouter, or a model on the Mac with Ollama or LM Studio. Each kind of work gets its own model, a daily budget caps the cost, every answer's shape is checked, and a backup AI takes over when one runs out. |
+| **Safety** | Only this Mac can call the engine, and every change needs a header other websites cannot send. Keys stay in a private file. Nothing is sent without your OK unless you allow it, and every change the AI makes can be undone. |
+| **Quality** | 900+ automated tests: the rules, the whole demo flow, the API and a real IMAP/SMTP round trip, plus type checks on every screen. |
+| **Shipping** | One script packs Python, the built screens and the Mac app into `Folio.app` and a disk image, and publishes it here. Installed copies pick it up by themselves. |
+
+## Install
+
+1. **[Download Folio.dmg](https://github.com/THRAUR/folio-releases/releases/latest/download/Folio.dmg)**, open it and
+   drag Folio onto Applications.
+2. Open Folio. The first time, macOS says it could not check the app: open **System Settings**, **Privacy & Security**,
+   and click **Open Anyway**. Folio is not from the App Store, so macOS asks once.
+3. Start with the **demo**, a made-up company with clients, projects and new emails arriving (every picture on this
+   page comes from it), or set up your own mailbox and AI.
+
+The full steps are in `Folio-install-guide.pdf` on each [release](https://github.com/THRAUR/folio-releases/releases).
 Installed copies look here every few hours and update themselves (Settings, Workspace, Updates).
 
-**First install:** open `Folio.dmg`, drag Folio onto Applications, open it. macOS says it could not check the app:
-open System Settings, Privacy & Security, and click **Open Anyway** once. The steps are in `Folio-install-guide.pdf`
-on each release.
+## About
+
+Folio is designed and built by **Arthur Danzin**. The source code is private; this repository holds the public builds
+and this page.
+
+<p align="center">
+  <img src="docs/images/folio.svg" width="40" alt=""><br>
+  <sub>Folio · Arthur Danzin · <a href="https://github.com/THRAUR">github.com/THRAUR</a></sub>
+</p>
