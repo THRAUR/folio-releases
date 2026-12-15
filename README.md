@@ -120,8 +120,7 @@ always finds his way home, by parachute, jetpack or a hop.
 ## Not for download. On purpose.
 
 Folio works in real mailboxes every day, so there is no download, and its code and builds are private. Everything on
-this page is the real app, shown on a made-up demo company called Lumora. Want to see it run? Ask me on LinkedIn and I
-will show it live.
+this page is the real app, shown on a made-up demo company called Lumora.
 
 ## Designed and built by Arthur Danzin
 
