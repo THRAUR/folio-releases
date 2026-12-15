@@ -1,7 +1,26 @@
 {
  "first": "2026-11-26",
- "released": 75,
+ "released": 76,
  "builds": [
+  {
+   "build": 306,
+   "version": "0.1.0",
+   "date": "2026-12-15",
+   "changes": [
+    {
+     "title": "Updates now come from a private place",
+     "text": "Folio now finds its new builds in a private place on GitHub that only installed copies can read, with a read-only key packed inside the app. Nothing changes for you: it still looks every few hours, installs as you chose in Settings, Workspace, Updates, and shows What's new. Folio is no longer offered for download on a public page.",
+     "picture": "",
+     "sha": ""
+    },
+    {
+     "title": "A clear word when a copy cannot see new builds",
+     "text": "A copy without the key, or whose key was replaced, says so in Settings, Workspace, Updates, with the one thing to do: install the latest Folio.dmg by hand once.",
+     "picture": "",
+     "sha": ""
+    }
+   ]
+  },
   {
    "build": 303,
    "version": "0.1.0",
@@ -627,6 +646,6 @@
    ]
   }
  ],
- "updated": "2026-12-15T04:06:09+00:00",
+ "updated": "2026-12-15T05:02:40+00:00",
  "tests": 1177
 }

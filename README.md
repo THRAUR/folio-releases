@@ -4,7 +4,7 @@
 </picture>
 
 <p align="center">
-  <sub>A private build, not for download · latest: build <!-- latest-build -->303<!-- /latest-build -->, <!-- latest-date -->15 Dec 2026<!-- /latest-date --></sub><br>
+  <sub>A private build, not for download · latest: build <!-- latest-build -->306<!-- /latest-build -->, <!-- latest-date -->15 Dec 2026<!-- /latest-date --></sub><br>
   <a href="https://thraur.github.io/folio-releases/"><b>Website</b></a> ·
   <a href="#what-folio-does">What it does</a> ·
   <a href="#how-its-built">How it's built</a> ·
@@ -23,13 +23,13 @@ almost daily.
 <table>
   <tr>
     <td align="center" width="33%"><h3><!-- tests -->1,100+<!-- /tests --></h3><sub>automated tests, down to a real mail round trip</sub></td>
-    <td align="center" width="33%"><h3><!-- releases -->75<!-- /releases --></h3><sub>releases in <!-- days -->20<!-- /days --> days, each installed by the app itself</sub></td>
+    <td align="center" width="33%"><h3><!-- releases -->76<!-- /releases --></h3><sub>releases in <!-- days -->20<!-- /days --> days, each installed by the app itself</sub></td>
     <td align="center" width="33%"><h3>0 servers</h3><sub>no account: your data stays on your Mac</sub></td>
   </tr>
 </table>
 
 <!-- latest -->
-**Latest build: 303**, 15 Dec 2026: Little Folio sits on Ask Folio · He tells you about important emails · New ways to fly and move. 75 releases since 26 Nov 2026, each picked up by installed copies on their own. [Shipping log](https://thraur.github.io/folio-releases/#shipped)
+**Latest build: 306**, 15 Dec 2026: Updates now come from a private place · A clear word when a copy cannot see new builds. 76 releases since 26 Nov 2026, each picked up by installed copies on their own. [Shipping log](https://thraur.github.io/folio-releases/#shipped)
 <!-- /latest -->
 
 ## What Folio does
