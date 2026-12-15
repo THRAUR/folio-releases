@@ -4,16 +4,11 @@
 </picture>
 
 <p align="center">
-  <a href="https://github.com/THRAUR/folio-releases/releases/latest/download/Folio.dmg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/download-dark.svg"><img src="docs/images/download.svg" height="52" alt="Download Folio for Mac"></picture></a>
-</p>
-
-<p align="center">
-  <sub>Mac with Apple silicon (M1 or newer), macOS 14 or newer. About 100 MB.</sub><br>
+  <sub>A private build, not for download · latest: build <!-- latest-build -->303<!-- /latest-build -->, <!-- latest-date -->15 Dec 2026<!-- /latest-date --></sub><br>
   <a href="https://thraur.github.io/folio-releases/"><b>Website</b></a> ·
   <a href="#what-folio-does">What it does</a> ·
   <a href="#how-its-built">How it's built</a> ·
-  <a href="#install">Install</a> ·
-  <a href="https://github.com/THRAUR/folio-releases/releases">All builds</a>
+  <a href="https://thraur.github.io/folio-releases/#shipped">Shipping log</a>
 </p>
 
 <br>
@@ -22,16 +17,20 @@
 It reads your mail as it arrives, files every conversation into the right company and project, drafts your replies
 and follow-ups, and finds new people to write to. Every email waits for your OK before it leaves.
 
-I built it for my own work in business development, where it runs my outreach every day, then made it an app anyone
-can install.
+I built it for my own work in business development, where it runs my outreach every day, and I keep improving it
+almost daily.
 
 <table>
   <tr>
-    <td align="center" width="33%"><h3>900+</h3><sub>automated tests, down to a real mail round trip</sub></td>
-    <td align="center" width="33%"><h3>30+</h3><sub>releases here, picked up by installed copies on their own</sub></td>
+    <td align="center" width="33%"><h3><!-- tests -->1,100+<!-- /tests --></h3><sub>automated tests, down to a real mail round trip</sub></td>
+    <td align="center" width="33%"><h3><!-- releases -->75<!-- /releases --></h3><sub>releases in <!-- days -->20<!-- /days --> days, each installed by the app itself</sub></td>
     <td align="center" width="33%"><h3>0 servers</h3><sub>no account: your data stays on your Mac</sub></td>
   </tr>
 </table>
+
+<!-- latest -->
+**Latest build: 303**, 15 Dec 2026: Little Folio sits on Ask Folio · He tells you about important emails · New ways to fly and move. 75 releases since 26 Nov 2026, each picked up by installed copies on their own. [Shipping log](https://thraur.github.io/folio-releases/#shipped)
+<!-- /latest -->
 
 ## What Folio does
 
@@ -110,20 +109,32 @@ jot with one key and Folio files for you, and **meeting recordings** heard on yo
 
 ### Folio updates itself
 
-Every few hours Folio looks at this page for a new build. It downloads it in resumable pieces, checks its fingerprint,
-and installs it after your work day, when no email is leaving. A **What's new** screen shows each change with a
-picture.
+Every few hours Folio looks for a new build in a private channel only installed copies can read. It downloads it in
+resumable pieces, checks its fingerprint, and installs it after your work day, when no email is leaving. A **What's
+new** screen shows each change with a picture.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/updates-dark.jpg">
   <img src="docs/images/updates.jpg" alt="Folio's What's new screen: Folio updates itself, with Update now and Later.">
 </picture>
 
+### Little Folio
+
+The logo as a pixel character lives at the foot of the side panel. He blinks, follows your pointer, sits on Ask Folio
+while it thinks, keeps the important emails while you work in another app and tells you when you are back. Drag him
+anywhere: he comes home by parachute, jetpack or a hop.
+
+<img src="docs/images/little-folio.jpg" alt="Little Folio flying home with his jetpack, to his spot at the foot of the side panel.">
+
 ### And more
 
 - **Campaigns**: follow-ups written when they are due, within your sending hours, stopped as soon as the person replies.
 - **Sharing with a colleague**: two Folios, one set of company data, through a folder both Macs can open, locked with a
   password. The first to write to a company keeps it, so nobody is written to twice.
+- **Drop any list**: a spreadsheet, a LinkedIn or Apollo export, names with job titles, read without AI and placed in
+  its companies, with Undo.
+- **Waiting to be sent**: approved emails line up with their times; send now, move, spread out or take back.
+- **AI use at a glance**: each AI shows what it used today in the top bar, a plan's limits included.
 - **Do not contact**, **territories**, **filter sets**, **light and dark**, and a keyboard for everything
   (`⌘K` to find anything, `?` to ask, `N` for a note, `G` then a letter to go to a page).
 - **Test mode** on every new copy: until you switch it off, every email goes to your own address.
@@ -138,7 +149,7 @@ the rules it follows.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/how-its-built-dark.jpg">
-  <img src="docs/images/how-its-built.jpg" alt="How Folio is built: a Swift Mac app holding the React screens and the Python engine with SQLite, connected to your mailbox, your choice of AI, and this page's releases.">
+  <img src="docs/images/how-its-built.jpg" alt="How Folio is built: a Swift Mac app holding the React screens and the Python engine with SQLite, connected to your mailbox, your choice of AI, and its private channel of builds.">
 </picture>
 
 | Part | What it is |
@@ -148,25 +159,18 @@ the rules it follows.
 | **Mac app** | A Swift shell around the engine: the window, the Dock badge, notifications, the self-update swap, and speech recognition on the Mac for meeting recordings. |
 | **AI** | One call for every provider: Claude (a subscription through Claude Code, or a key), ChatGPT through Codex, Gemini, OpenRouter, or a model on the Mac with Ollama or LM Studio. Each kind of work gets its own model, a daily budget caps the cost, every answer's shape is checked, and a backup AI takes over when one runs out. |
 | **Safety** | Only this Mac can call the engine, and every change needs a header other websites cannot send. Keys stay in a private file. Nothing is sent without your OK unless you allow it, and every change the AI makes can be undone. |
-| **Quality** | 900+ automated tests: the rules, the whole demo flow, the API and a real IMAP/SMTP round trip, plus type checks on every screen. |
-| **Shipping** | One script packs Python, the built screens and the Mac app into `Folio.app` and a disk image, and publishes it here. Installed copies pick it up by themselves. |
+| **Quality** | <!-- tests -->1,100+<!-- /tests --> automated tests: the rules, the whole demo flow, the API and a real IMAP/SMTP round trip, plus type checks on every screen. |
+| **Shipping** | One script packs Python, the built screens and the Mac app into `Folio.app` and a disk image, and ships it to a private channel. Installed copies pick it up by themselves, and this page and its [shipping log](https://thraur.github.io/folio-releases/#shipped) follow. |
 
-## Install
+## A private build
 
-1. **[Download Folio.dmg](https://github.com/THRAUR/folio-releases/releases/latest/download/Folio.dmg)**, open it and
-   drag Folio onto Applications.
-2. Open Folio. The first time, macOS says it could not check the app: open **System Settings**, **Privacy & Security**,
-   and click **Open Anyway**. Folio is not from the App Store, so macOS asks once.
-3. Start with the **demo**, a made-up company with clients, projects and new emails arriving (every picture on this
-   page comes from it), or set up your own mailbox and AI.
-
-The full steps are in `Folio-install-guide.pdf` on each [release](https://github.com/THRAUR/folio-releases/releases).
-Installed copies look here every few hours and update themselves (Settings, Workspace, Updates).
+Folio runs real mailboxes every day, so it is not offered for download and its code is private. Everything on this
+page is the real app, shown on its made-up demo company.
 
 ## About
 
-Folio is designed and built by **Arthur Danzin**. The source code is private; this repository holds the public builds
-and this page.
+Folio is designed and built by **Arthur Danzin**. The code and the builds are private; this repository holds this page,
+which follows every release.
 
 <p align="center">
   <img src="docs/images/folio.svg" width="40" alt=""><br>

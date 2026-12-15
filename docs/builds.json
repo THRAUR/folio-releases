@@ -1,0 +1,632 @@
+{
+ "first": "2026-11-26",
+ "released": 75,
+ "builds": [
+  {
+   "build": 303,
+   "version": "0.1.0",
+   "date": "2026-12-15",
+   "changes": [
+    {
+     "title": "Little Folio sits on Ask Folio",
+     "text": "Open Ask Folio and Little Folio flies over and sits on its typing bar. He rides along when you move the box or write more lines, looks thoughtful while Ask Folio works, and flies back to his spot when you close it. Settings, Side panel, Little Folio: When you open Ask Folio.",
+     "picture": "builds/build-303-1.jpg",
+     "sha": "00c841099120"
+    },
+    {
+     "title": "He tells you about important emails",
+     "text": "When a new email the Inbox marks important comes in, he says who wrote and what they want in a small bubble, with the email in one sentence under it. Click the bubble to open the email. Only new mail, never what is set aside; while you work in another app it waits for you. Settings, Side panel, Little Folio: Important emails.",
+     "picture": "builds/build-303-2.jpg",
+     "sha": "3043ae353890"
+    },
+    {
+     "title": "New ways to fly and move",
+     "text": "He now also flies home with a propeller cap, on a paper plane, like a superhero with a cape and goggles, or holding a balloon, and floats down under an umbrella as well as a parachute. Close by he runs or rolls. Now and then he dances or takes a short flight around his spot. Settings, Side panel, Little Folio: A trick shows one on demand.",
+     "picture": "",
+     "sha": ""
+    },
+    {
+     "title": "Who made Folio",
+     "text": "A quiet line at the foot of the side panel says who made Folio. Settings, Workspace, About Folio has the rest.",
+     "picture": "",
+     "sha": ""
+    }
+   ]
+  },
+  {
+   "build": 301,
+   "version": "0.1.0",
+   "date": "2026-12-15",
+   "changes": [
+    {
+     "title": "Who made Folio",
+     "text": "Folio was designed and built by Arthur Danzin, entirely on his own and with his own resources. It now says so, quietly: a small line at the foot of the side panel (click it for About Folio), About Folio at the end of Settings, Workspace, the first start screen, and the Mac app's About box and starting page.",
+     "picture": "builds/build-301-1.jpg",
+     "sha": "c58c98d08b86"
+    }
+   ]
+  },
+  {
+   "build": 299,
+   "version": "0.1.0",
+   "date": "2026-12-15",
+   "changes": [
+    {
+     "title": "Ask Folio uses your research on how a company writes addresses",
+     "text": "Paste research about a company's email addresses into Ask Folio, your own or an AI's web search: the way they write them (first.last, flast...) and the addresses it saw somewhere, like a press release or a partner page. Folio keeps that way for the company, writes every guessed address there that way and counts them as backed, so Write to everyone no longer leaves those people out for being a guess.",
+     "picture": "",
+     "sha": ""
+    },
+    {
+     "title": "Little Folio lives in your window",
+     "text": "A small Folio, the logo as a pixel character, sits on the agents' window at the foot of the side panel. He blinks, follows your pointer with his eye, swings his legs, strolls along his edge, waves when your pointer rests on him, and sleeps after your sending hours.",
+     "picture": "builds/build-299-2.jpg",
+     "sha": "fede514d1f87"
+    },
+    {
+     "title": "Who covers what",
+     "text": "Your manager's territory email is read in full: every colleague's full name, their team and their areas, each placed in Folio's territories. The shared book carries the table, so every Folio shows the same names. Tell Ask Folio that a colleague left, came back, joined or covers other areas: the table changes at once for every Folio of the book, with Undo.",
+     "picture": "",
+     "sha": ""
+    }
+   ]
+  },
+  {
+   "build": 296,
+   "version": "0.1.0",
+   "date": "2026-12-15",
+   "changes": [
+    {
+     "title": "Little Folio lives in your window",
+     "text": "A small Folio, the logo as a pixel character, sits on the agents' window at the foot of the side panel. He blinks, follows your pointer with his eye, swings his legs, strolls along his edge, waves when your pointer rests on him, and sleeps after your sending hours.",
+     "picture": "builds/build-296-1.jpg",
+     "sha": "fede514d1f87"
+    },
+    {
+     "title": "Who covers what",
+     "text": "Your manager's territory email is read in full: every colleague's full name, their team and their areas, each placed in Folio's territories. The shared book carries the table, so every Folio shows the same names. When your territories differ from it, the bell asks you once; nothing changes by itself. Settings, Territories shows the table team by team, who covers each territory, and Match the table.",
+     "picture": "",
+     "sha": ""
+    },
+    {
+     "title": "Ask Folio keeps the table up to date",
+     "text": "Tell Ask Folio that a colleague left, came back, joined or covers other areas: the table changes at once for every Folio of the book, with Undo. Someone who left stays on record and counts nowhere.",
+     "picture": "",
+     "sha": ""
+    }
+   ]
+  },
+  {
+   "build": 295,
+   "version": "0.1.0",
+   "date": "2026-12-15",
+   "changes": [
+    {
+     "title": "Who covers what, every team",
+     "text": "Folio now keeps your manager's whole territory table, not only your own line: every colleague of every team, with their full name, their team and their areas. Each area shows in the territory that covers it in Folio, and the email's words stay beside it when it is only a part. Find it in Settings, Territories. Each territory's row also names who else covers it, your team first, then the other teams.",
+     "picture": "builds/build-295-1.jpg",
+     "sha": "02c4b5c0f18a"
+    },
+    {
+     "title": "The same table in every Folio of the shared book",
+     "text": "The shared book carries the table, so every colleague sees the same names. Where a colleague's Folio writes to territories the table gives to someone else in the same team, the card says so. When their Folio receives the table and their territories differ, their bell asks them once whether to match it. Nothing changes without their yes. Match the table does the same for you.",
+     "picture": "",
+     "sha": ""
+    },
+    {
+     "title": "Tell Ask Folio who left, joined or moved",
+     "text": "Someone left the company, joined, moved team or covers other areas now? Tell Ask Folio in one sentence, with or without an email. It changes the table for every Folio of the shared book, with an Undo. Someone who left stays listed under Left the company and counts nowhere else. Reading the manager's old email again never brings them back.",
+     "picture": "",
+     "sha": ""
+    }
+   ]
+  },
+  {
+   "build": 292,
+   "version": "0.1.0",
+   "date": "2026-12-11",
+   "changes": [
+    {
+     "title": "Review shows every email waiting to be sent",
+     "text": "Review has two tabs: To approve, and Waiting to be sent. Every email you approved stays in sight until it leaves, by day and by company with the boss first, with the time it should leave and the time it lands where the reader is. The list under the top bar's sending pill opens it with Open in Review.",
+     "picture": "",
+     "sha": ""
+    },
+    {
+     "title": "Send now, change the time, take back or delete, many at once",
+     "text": "Tick one email, a company, a day or all of them. Send now: they leave one after another from now, without waiting for each reader's morning or for the daily limit; your sending hours still hold. Change time: their morning again, or from a day and time you choose with a pause of their own between two emails. Back to Review and Delete take them out of the line. Every change can be undone, from the message or from the line under the buttons. Send all now sits at the top of the page and says how long the run takes before it starts.",
+     "picture": "",
+     "sha": ""
+    },
+    {
+     "title": "The pause between emails, at the top of the list",
+     "text": "Change the shortest and longest pause between two emails right above the list (the same setting as Settings, Sending): the emails already waiting get their new times at once.",
+     "picture": "",
+     "sha": ""
+    },
+    {
+     "title": "Change a waiting email without losing its place",
+     "text": "Open a waiting email to change its words, its look or its sign-off, as in To approve. It keeps its place in line and waits while it is open, so it never leaves half changed.",
+     "picture": "",
+     "sha": ""
+    },
+    {
+     "title": "Ask Folio manages the line",
+     "text": "Ask Folio lists what waits to be sent with each time, moves emails to their morning or to a time with a pause of their own, takes them back to Review, changes their words and the pause between emails, at once and with Undo. Sending them now or deleting them waits for your yes in the conversation.",
+     "picture": "",
+     "sha": ""
+    }
+   ]
+  },
+  {
+   "build": 290,
+   "version": "0.1.0",
+   "date": "2026-12-11",
+   "changes": [
+    {
+     "title": "Any Excel file opens",
+     "text": "Folio reads an .xlsx saved in Excel's \"Strict Open XML\" form (before, it opened with no sheets in it), an old .xls renamed .xlsx, and workbooks made by other programs. Ask Folio can read such a form, fill it in and attach it. A file locked with a password says so.",
+     "picture": "",
+     "sha": ""
+    },
+    {
+     "title": "Settings, Data and Excel takes any file",
+     "text": "Drop any file there, several files or a whole folder. A list or a Folio workbook comes in with a preview, as before. Anything else (a form, a template, a Word file, a PDF) goes to Ask Folio, which says what it is and keeps it when you click File them. A form is no longer read as a list of companies.",
+     "picture": "",
+     "sha": ""
+    },
+    {
+     "title": "No more false \"not signed in\"",
+     "text": "Folio says the Antigravity CLI or Claude Code is not signed in only when it really says so. A short network hiccup no longer pauses your AI for half an hour, and an agent's warning goes away as soon as its work succeeds again.",
+     "picture": "",
+     "sha": ""
+    }
+   ]
+  },
+  {
+   "build": 288,
+   "version": "0.1.0",
+   "date": "2026-12-11",
+   "changes": [
+    {
+     "title": "Drop reads lists in any shape",
+     "text": "Names with their job on the line under them, above them or beside them (\"Jane Doe - Buyer\", after a tab or a comma), two people on one line (\"Lea Martin / Tom Baker\"), nicknames in brackets, Dr. and PhD, bullets and numbers: Drop and Names and a website read them all. A person's name is never taken for someone's company any more.",
+     "picture": "",
+     "sha": ""
+    },
+    {
+     "title": "A list with no company joins the page you are on",
+     "text": "Paste names and jobs while a company's page is open and they join that company. From any other page they are set aside, with the reason and what to do.",
+     "picture": "",
+     "sha": ""
+    }
+   ]
+  },
+  {
+   "build": 286,
+   "version": "0.1.0",
+   "date": "2026-12-11",
+   "changes": [
+    {
+     "title": "Ask Folio finishes what you ask",
+     "text": "Ask Folio now has more steps for one answer, and it keeps the last ones for the work itself. When it has read a lot of emails, it stops reading and saves the draft, fills the file or attaches it, instead of writing the draft in the chat. If it still has a draft to save at the very end, Folio saves it and lets it answer once more.",
+     "picture": "",
+     "sha": ""
+    },
+    {
+     "title": "Old Excel files (.xls) work everywhere",
+     "text": "Ask Folio reads old .xls files, fills them in and attaches them: it works on an .xlsx copy with the same look (fonts, colours, borders, merged boxes, column widths), and the original stays as it was. A form's boxes are filled in the right cell. Drop, list imports, lists your colleagues send and your Sources folder read .xls files too.",
+     "picture": "",
+     "sha": ""
+    }
+   ]
+  },
+  {
+   "build": 284,
+   "version": "0.1.0",
+   "date": "2026-12-11",
+   "changes": [
+    {
+     "title": "Addresses found while you wait",
+     "text": "When you drop a list or names with a website, or use Write to everyone, Folio finds how a company writes its addresses in one go again. It tries the three commonest ways for one person, then for the next person (the first may have left), then rarer ways, and stops at the first yes. Checks you start may collect up to 12 \"no such person\" answers per company per hour; the round Folio runs by itself stays gentle at 5. If the way is still not found, Hunter is asked (free credits only) so you get a good guess at once. Both limits are in Settings, Address checks, Asking gently.",
+     "picture": "",
+     "sha": ""
+    }
+   ]
+  },
+  {
+   "build": 282,
+   "version": "0.1.0",
+   "date": "2026-12-11",
+   "changes": [
+    {
+     "title": "See how many address checks you used today",
+     "text": "Settings, Address checks now shows today's count beside the daily limit: how many the daily round used, how many went to the people you add or write to, how many are left, and what the servers said. The last 14 days show as columns. Drop shows the count while it checks. The limit now starts afresh at midnight on your Mac, not in the morning.",
+     "picture": "",
+     "sha": ""
+    },
+    {
+     "title": "Address checks that ask less",
+     "text": "Folio now asks each company's server about a made-up address first. If the server says yes to that, Folio stops there and remembers it for a month. It tries a few spellings at a time, stops at the first yes, and never asks about the same address twice. Your office line collects far fewer \"no such person\" answers, which is what mail filters watch for.",
+     "picture": "",
+     "sha": ""
+    },
+    {
+     "title": "Folio backs off by itself",
+     "text": "When a server asks to slow down, Folio leaves that whole mail system alone for a day. \"Try again later\" is asked again after 10 minutes instead of the next day. Several mail systems are checked at once, never two conversations with the same one, so rounds finish sooner. The limits are in Settings, Address checks, Asking gently.",
+     "picture": "",
+     "sha": ""
+    },
+    {
+     "title": "Better guesses where no check can help",
+     "text": "Names and addresses in mail you have exchanged now show how a company writes its addresses. For a company whose server says yes to any address, Folio asks Hunter or Tomba (free credits only, never in the daily round). The most important person there gets the first email, and the others follow three days later if nothing bounced. A bounce moves everyone's guess there to the next likeliest way, and a reply proves the address.",
+     "picture": "",
+     "sha": ""
+    },
+    {
+     "title": "Who answers for a company",
+     "text": "Company pages and Drop cards show which mail system answers for a company (Microsoft 365, Google, a security filter) and how Folio knows the way its addresses are written.",
+     "picture": "",
+     "sha": ""
+    }
+   ]
+  },
+  {
+   "build": 276,
+   "version": "0.1.0",
+   "date": "2026-12-10",
+   "changes": [
+    {
+     "title": "Drop keeps \"Owner\" as the job",
+     "text": "Drop took \"Owner\" and \"Lead\" for column titles, so the company's name became the job and some people were set aside. Both are fixed, and a company's name is never a job title now. People this touched are listed in the bell, with Undo.",
+     "picture": "",
+     "sha": ""
+    }
+   ]
+  },
+  {
+   "build": 274,
+   "version": "0.1.0",
+   "date": "2026-12-10",
+   "changes": [
+    {
+     "title": "Slides for your meetings, made with Folio",
+     "text": "Before a meeting, press Prepare on the project, the company or the Calendar event and pick one or more of your PowerPoint decks. Ask Folio makes the deck for that one meeting from what it knows of the company: it rewrites titles, text, tables and pictures, drops what does not fit and copies in slides from your other decks, in your decks' own look. Tell Folio what to change in plain words, send the deck to a colleague and hand Folio their feedback to apply. Every change is a version you can undo, and the deck stays a normal PowerPoint file that opens in PowerPoint or Keynote.",
+     "picture": "",
+     "sha": "e69acdeccdb6"
+    },
+    {
+     "title": "Product cards in any email, laid out as you ask",
+     "text": "Ask Folio now puts real product cards, with their pictures inside the email, into any draft: first emails, replies, follow-ups and notes to colleagues. Say how you want them (one a row, 2 or 3 across, compact, with or without specs, a caption above, bigger pictures) and change any card's name, line, points, picture or link, each with Undo. Ask Folio also does more for you: templates, campaigns, Library items and any setting you name, each with Undo, while nothing is ever sent without you.",
+     "picture": "",
+     "sha": "ff1648dbf268"
+    },
+    {
+     "title": "Ask Folio makes and changes any file",
+     "text": "Ask Folio now makes any file you describe (a PDF, a Word or Excel file, a CSV, a picture such as a product sheet or a chart) and changes the files you have: translate, rewrite, fill in a form, merge, split, crop or convert, with every earlier version kept for Undo. Each one follows your document guidelines in Settings, AI, Ask Folio (font, page, logo, colour, language), so the same request gives the same kind of file each time. Product facts still come only from the Library, and no document offers prices or samples.",
+     "picture": "",
+     "sha": "bd0ac96fecd5"
+    },
+    {
+     "title": "See what uses your AI, and what Folio is doing",
+     "text": "AI use, under Behind the scenes, shows which process used your AI: by day and hour, by model, the runs that cost the most, and about how much of your plan each one took. Background work lists everything running, waiting or finished, with progress, and Pause or Stop where it is safe.",
+     "picture": "",
+     "sha": "1b4d639ed2f1"
+    },
+    {
+     "title": "One company, one record",
+     "text": "Before adding a company, every way in (Drop, lists, Find people, a new email, Ask Folio) now looks for it by its website, then the domain its people write from, then its name without \"Inc.\" or \"Ltd\", so people no longer land on a second record of a company you already have. The half-hour merge also joins two records with one website in the same country, and a record whose people write from the other's website when the names agree, each with Undo. Pairs Folio is not sure of are listed once in Settings, Data and Excel, \"Maybe the same\", with Merge and Keep apart.",
+     "picture": "",
+     "sha": ""
+    },
+    {
+     "title": "A copied reply no longer signs twice",
+     "text": "Copy to paste in a reply now leaves out your name, signature, logo and footer, because your mail app adds its own. The closing words, like \"Best regards,\", stay. Emails Folio sends are unchanged.",
+     "picture": "",
+     "sha": ""
+    }
+   ]
+  },
+  {
+   "build": 260,
+   "version": "0.1.0",
+   "date": "2026-12-10",
+   "changes": [
+    {
+     "title": "Names and a website fill in from the page you're on, for real this time",
+     "text": "Build 258 carried older screens by mistake, so this did not show. Open Drop (D) on a company's page and choose Names and a website: that company's website is already in the box and the cursor waits in the names list. On a person's page it takes their company's website. A line under the box says which company they join, and they go to that very record. This build also brings back on screen Ask Folio's folded answers (build 254) and the email font rows in Settings, Templates, Look (build 256), which build 258 left out the same way.",
+     "picture": "",
+     "sha": "46663ce6f2a5"
+    }
+   ]
+  },
+  {
+   "build": 258,
+   "version": "0.1.0",
+   "date": "2026-12-09",
+   "changes": [
+    {
+     "title": "Names and a website fill in from the page you're on",
+     "text": "Open Drop (D) on a company's page and choose Names and a website: that company's website is already in the box and the cursor waits in the names list, so you only paste the names and press ⌘Enter. On a person's page it takes their company's website. A line under the box says which company they join, and they go to that very record, even when a group has one record per country under the same website. Type another website and Folio finds the company by it, as before; one click puts the page's website back.",
+     "picture": "",
+     "sha": "46663ce6f2a5"
+    }
+   ]
+  },
+  {
+   "build": 256,
+   "version": "0.1.0",
+   "date": "2026-12-09",
+   "changes": [
+    {
+     "title": "Ask Folio sets your emails' font and size",
+     "text": "Ask Folio can now change the font, size, line spacing and colour of your emails when you ask in plain words, like \"use Calibri 16px for all my emails\". The change is made at once, for every email Folio writes from now, from any template too, and Undo puts it back. Ask \"what font do my emails use?\" and it tells you. Emails already sent stay as they left.",
+     "picture": "",
+     "sha": "ced492bdcfad"
+    },
+    {
+     "title": "Your font, in every email",
+     "text": "Nothing changes until you pick a font: your emails keep Folio's own look. In Settings, Templates, Look, the font, size, line spacing and colour are now one row each, beside a sample email. The product boxes in an email grow with the size you pick. Calibri shows on computers that have it (Windows, Outlook, Macs with Office); others show a close font. Your font is yours alone: a shared book with a colleague does not change it.",
+     "picture": "",
+     "sha": "3f714770736a"
+    }
+   ]
+  },
+  {
+   "build": 254,
+   "version": "0.1.0",
+   "date": "2026-12-09",
+   "changes": [
+    {
+     "title": "Answers end in one line, not a pile of chips",
+     "text": "What Ask Folio changed and the records it cites no longer fill the bottom of every answer. One quiet line says how many, like \"2 changes · 8 sources\", and a click opens them, with Open and Undo as before. Click it again to fold them away. If something failed, the line says so in red.",
+     "picture": "",
+     "sha": "c46c96ea9132"
+    }
+   ]
+  },
+  {
+   "build": 252,
+   "version": "0.1.0",
+   "date": "2026-12-09",
+   "changes": [
+    {
+     "title": "Files given to Ask Folio are read at once",
+     "text": "Files and folders you give Ask Folio no longer wait behind Folio's other background work, so they no longer sit at \"Reading the files\". Several templates are read at the same time, and the card says each step as it goes (\"Made 2 of 4 template files Folio's own\") and how long it has been on it. A reading that stopped starts again by itself when you open its conversation, and one that failed has Try again.",
+     "picture": "",
+     "sha": ""
+    },
+    {
+     "title": "Templates from a chatbot come out right",
+     "text": "Blanks like [INSERT COMPANY NAME] become their company, \"My name is ...\" becomes whoever sends the email, each paragraph stays a paragraph, and long dashes become commas. Saying your prices are competitive is no longer taken for a price offer; offers of quotes, samples and evaluation units still go. The products a template names stay as written, a figure the datasheet gives differently is corrected, and comparisons with other brands are flagged for you to check. A template that would be used for some industries is marked so you look before filing it.",
+     "picture": "",
+     "sha": ""
+    }
+   ]
+  },
+  {
+   "build": 250,
+   "version": "0.1.0",
+   "date": "2026-12-09",
+   "changes": [
+    {
+     "title": "Skip the companies your manager says to leave alone",
+     "text": "When someone of your company writes that a kind of company is not worth approaching, like the big catalog distributors that list every brand and push none, the bell shows it with the email's own words and every company it names. For each name you see the companies Folio holds now, their branches and the ones at the same website included. Untick any you want to keep, then Apply.",
+     "picture": "",
+     "sha": "7465063bbf22"
+    },
+    {
+     "title": "A new list on Do not contact: Companies to skip",
+     "text": "No first email, follow-up or LinkedIn request goes to a company to skip, and your replies to them still go. A name also covers companies that come in later under it. Emails already waiting for them are set aside, and Undo in the bell brings them back as drafts in Review. You can put any company on this list yourself from its page.",
+     "picture": "",
+     "sha": "5aa045d4a32b"
+    }
+   ]
+  },
+  {
+   "build": 248,
+   "version": "0.1.0",
+   "date": "2026-12-09",
+   "changes": [
+    {
+     "title": "Lists your colleagues email come in by themselves",
+     "text": "When someone of your company emails spreadsheets of companies, like a show's exhibitors or a partner list, Folio reads the email once: the show, its dates and city, the products to put forward, what to stress, when to write and its links. Every sheet comes into Companies. Companies you already have only get their empty fields filled, and the email's product focus when they have none.",
+     "picture": "",
+     "sha": "7bab58fbf426"
+    },
+    {
+     "title": "The show joins Events and your Calendar",
+     "text": "A list about a trade show finds that show on the Events page, or adds it there with its dates and city, so your Calendar shows it with the trade shows. Each company is tagged with the show and its stand number, and the email's words are kept in the show's notes. A show far from your territories, with none of your companies, stays off your calendar.",
+     "picture": "",
+     "sha": "a3bf629a5f54"
+    },
+    {
+     "title": "Each list is a filter in Companies",
+     "text": "Filters, Colleague's list shows the companies of any list, so you can sort them by fit or keep only yours. Folio also no longer opens a project on your own company from a colleague's email, and no longer files a colleague's files under your company's folder.",
+     "picture": "",
+     "sha": "94603091a568"
+    }
+   ]
+  },
+  {
+   "build": 246,
+   "version": "0.1.0",
+   "date": "2026-12-09",
+   "changes": [
+    {
+     "title": "Give Ask Folio files and whole folders",
+     "text": "Drop files or a whole folder on Ask Folio, on its bubble or anywhere in Folio, or use the paperclip: Files or A folder from your Mac. Folio reads them on your Mac and shows one line per file: what it is, where it would go and why. Email templates go to Templates, lists to your companies and people, datasheets and brochures to the Library (to check), meeting minutes to their project, and advice from your manager is read for rules that wait in the bell. Every file also gets a copy in your Sources folder. Nothing is filed before you press File them, and Undo takes back one line or all of them.",
+     "picture": "",
+     "sha": ""
+    },
+    {
+     "title": "Templates written elsewhere, ready to use",
+     "text": "A colleague's Word templates, or a document a chatbot wrote with several emails in it, become real Folio templates. Each email gets its own template, blanks like [First Name] become Folio's fields, their own sign-off goes (Folio adds yours), and offers of prices, samples or demo units are taken out. Figures the Library's datasheets do not give are flagged for you to check. Open each one, or preview it for a real company, before you file it. The same template twice is left out, and a newer version can take the old one's place.",
+     "picture": "",
+     "sha": ""
+    },
+    {
+     "title": "A template for the companies it suits",
+     "text": "A template written for some industries is used for those companies only (Settings, Templates, Used for companies in). The other companies keep getting your main template, and Review says which template wrote each email and why.",
+     "picture": "",
+     "sha": ""
+    },
+    {
+     "title": "Your colleague's templates come to you",
+     "text": "In a shared book, the templates your colleague brings in stay in use on his Folio, and a copy waits in your bell. Your yes makes it a shared template for both of you.",
+     "picture": "",
+     "sha": ""
+    }
+   ]
+  },
+  {
+   "build": 244,
+   "version": "0.1.0",
+   "date": "2026-12-09",
+   "changes": [
+    {
+     "title": "Ask Folio's words follow what it does",
+     "text": "Ask Folio now has over 600 playful words, and each step of its work has its own. It rolls up its sleeves when you ask, rummages while it looks through your records, simmers while it thinks, surfs when it goes on the web, staples and files when it changes something, and only serves once the answer is being written. While the answer appears, a serving word now shows under it.",
+     "picture": "",
+     "sha": ""
+    }
+   ]
+  },
+  {
+   "build": 242,
+   "version": "0.1.0",
+   "date": "2026-12-09",
+   "changes": [
+    {
+     "title": "Old unfinished downloads are cleared",
+     "text": "Once a build is installed, Folio now deletes the unfinished downloads it left behind for that build or older ones, including the half files of the updater from before build 240. A newer build still being fetched is left alone, so it can carry on where it stopped.",
+     "picture": "",
+     "sha": ""
+    }
+   ]
+  },
+  {
+   "build": 240,
+   "version": "0.1.0",
+   "date": "2026-12-09",
+   "changes": [
+    {
+     "title": "Updates that carry on where they stopped",
+     "text": "Some office lines lose many packets on the way to GitHub's download servers, and one download stream there crawls at 10 to 20 KB per second. Folio now fetches a new build in up to 8 pieces at once, which made it about 8 times faster on such a line, and keeps every piece on disk as it arrives.",
+     "picture": "",
+     "sha": "5ef5942d1208"
+    }
+   ]
+  },
+  {
+   "build": 238,
+   "version": "0.1.0",
+   "date": "2026-12-09",
+   "changes": [
+    {
+     "title": "See how much each AI has used, in the top bar",
+     "text": "Every AI Folio uses now has its logo in the top bar, inside a ring that fills as it gets near its limit: green, then amber, then red. Beside it, a plan shows the share it has used, a paid key what it spent today, a model on your Mac \"Free\".",
+     "picture": "",
+     "sha": "57dee6870b8e"
+    },
+    {
+     "title": "Remove an AI you no longer want",
+     "text": "In Settings, AI, Services and keys, every connected AI now has Remove. Folio forgets its key or address and stops using it, and any work it did moves to another AI that is ready. A plan's app stays installed on your Mac: Connect again brings it back, and so does pasting a new key.",
+     "picture": "",
+     "sha": "53b9f7224f69"
+    }
+   ]
+  },
+  {
+   "build": 235,
+   "version": "0.1.0",
+   "date": "2026-12-09",
+   "changes": [
+    {
+     "title": "Meeting recordings",
+     "text": "Record a meeting on your phone (Voice Memos is fine), AirDrop it to your Mac and drop it anywhere in Folio. Your Mac hears it for free, without sending the sound anywhere, and Folio writes it down in English, from English, French, German, Spanish, Chinese and many other languages.",
+     "picture": "",
+     "sha": "421ec6156f14"
+    },
+    {
+     "title": "Choose a folder in Finder",
+     "text": "Every place in Settings that asks for a folder now has Choose… beside it: the shared book's folder, your Sources folder, and where Ask Folio's files, the minutes, the recordings, your reports and the fresh copies go. It opens the Mac's own folder picker, so there is no path to type. You can still type one.",
+     "picture": "",
+     "sha": "e3ab6fbbfe8d"
+    }
+   ]
+  },
+  {
+   "build": 231,
+   "version": "0.1.0",
+   "date": "2026-12-09",
+   "changes": [
+    {
+     "title": "A fit grade you can check",
+     "text": "Each company's fit now comes from plain answers: what they are to you (a reseller, an integrator, a software house, a competitor...), whether they already sell products like yours, whether they take on tenders, and which of your products suit them. Folio adds up the points of those answers from one table, so the same facts always give the same grade: Strong, Good, Maybe, Poor, Competitor or Not graded.",
+     "picture": "",
+     "sha": "d70b9f4ae4c1"
+    },
+    {
+     "title": "Grade again: look first, then apply",
+     "text": "Settings, Fit grade grades again the companies you never wrote to, from what Folio already knows of them. Before it starts, it says how many AI calls it takes, how long, and what it costs. Big moves, such as Strong to Poor or to Competitor, get a second look by the smarter AI.",
+     "picture": "",
+     "sha": "7a718b9d2615"
+    }
+   ]
+  },
+  {
+   "build": 230,
+   "version": "0.1.0",
+   "date": "2026-12-08",
+   "changes": [
+    {
+     "title": "Filters and saved sets on Companies and People work again",
+     "text": "Some choices have commas in their name, like the industry \"Systems integrator (hardware, mobility, networks)\". Ticking one used to tick three pieces of it, show no company, and add it again on each click. It now ticks one line and shows as many companies as its number says, in saved sets and with Back too.",
+     "picture": "",
+     "sha": "92345740b75c"
+    }
+   ]
+  },
+  {
+   "build": 229,
+   "version": "0.1.0",
+   "date": "2026-12-08",
+   "changes": [
+    {
+     "title": "Share your Folio with a colleague",
+     "text": "Two people of the same company can now hold their data in common, each in their own Folio, with their own mailbox, signature and territories. In Settings, Sharing, the first of you gives a folder both Macs can open and a password: that starts the shared book. The other gives the same folder and password, and joins. From then on each Folio leaves its changes in the folder every few minutes and picks up the other's.",
+     "picture": "",
+     "sha": "df94fb2b91e1"
+    },
+    {
+     "title": "You choose what is shared, kind by kind",
+     "text": "For each kind of data you choose the shared one (the book's replaces yours), merged (both, combined) or mine only. Companies, people and what Folio learned, such as addresses checked and job titles read, start merged. Templates, library, events and company settings start as the shared one, and only the person who started the book changes them. The Do not contact list is always shared: a stop told to one of you stops both.",
+     "picture": "",
+     "sha": "f17540299673"
+    },
+    {
+     "title": "The first to write keeps the company",
+     "text": "A company your colleague already writes to gets no first email or follow-up from you, and the ones you had waiting are set aside. The company page says who keeps it, and shows their emails and notes for you to read. When nobody there has answered for two months, the company goes to whoever has its territory. Replies are never held back.",
+     "picture": "",
+     "sha": "8a61bc8c67ec"
+    }
+   ]
+  },
+  {
+   "build": 223,
+   "version": "0.1.0",
+   "date": "2026-12-08",
+   "changes": [
+    {
+     "title": "A company's product focus picks the products in its emails",
+     "text": "The product focus you give a company now decides which products its emails show. The best product of each focus comes first, then the ones Folio picks as usual. A focus can be a category (Handheld gives the flagship you put forward), a series, or one product by its name or its code.",
+     "picture": "",
+     "sha": "90acc1451ea0"
+    }
+   ]
+  }
+ ],
+ "updated": "2026-12-15T04:06:09+00:00",
+ "tests": 1177
+}

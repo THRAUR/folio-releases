@@ -152,15 +152,70 @@ kbd { font: 12px/1 var(--mono); padding: 3px 6px; border-radius: 6px; box-shadow
 .part h4 { font-family: var(--wide); font-stretch: 112%; font-weight: 650; font-size: 19px; letter-spacing: -0.01em; margin: 6px 0 0; }
 .part p { margin: 8px 0 0; color: var(--ink-2); font-size: 15px; line-height: 1.55; }
 
-/* install */
-.install { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; counter-reset: step; }
-.step { background: var(--sheet); border-radius: 18px; box-shadow: var(--lift); padding: 26px; counter-increment: step; }
-.step::before { content: counter(step); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
-  background: var(--clay-wash); color: var(--clay-ink); font: 600 14px/1 var(--mono); }
-.step h4 { margin: 16px 0 0; font-size: 17px; font-weight: 650; }
-.step p { margin: 8px 0 0; color: var(--ink-2); font-size: 15px; }
-.closing { text-align: center; padding: 56px 0 0; }
-.closing .meta { margin-top: 14px; }
+/* live: a calm clay dot that breathes while Folio keeps shipping */
+.live { display: inline-flex; align-items: center; gap: 8px; }
+.live i, .ship-now i { position: relative; width: 7px; height: 7px; border-radius: 50%; background: var(--clay); flex: none; }
+.live i::after, .ship-now i::after { content: ""; position: absolute; inset: -5px; border-radius: 50%;
+  border: 1.5px solid var(--clay); opacity: 0; animation: ping 2.6s var(--ease) infinite; }
+@keyframes ping { 0% { transform: scale(0.45); opacity: 0.75; } 75%, 100% { transform: scale(1.5); opacity: 0; } }
+.pill { display: inline-flex; align-items: center; gap: 9px; height: 34px; padding: 0 14px; border-radius: 999px;
+  font: 500 12.5px/1 var(--mono); letter-spacing: 0.02em; color: var(--ink); text-decoration: none; white-space: nowrap;
+  background: var(--sheet); box-shadow: inset 0 0 0 1px var(--rule-2), var(--lift);
+  transition: transform 0.18s var(--ease); }
+.pill:hover { transform: translateY(-1px); }
+
+/* shipping log: written by the release script (tools/site_update.py) at every release */
+.ship { margin-top: 48px; }
+.ship-latest { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto auto 1fr;
+  column-gap: 44px; padding: 34px 34px 30px; background: var(--sheet); border-radius: 24px; box-shadow: var(--lift); }
+.ship-latest:not(.has-shot) { grid-template-columns: minmax(0, 1fr); }
+.ship-latest > :not(.ship-shot) { grid-column: 1; }
+.ship-now { display: inline-flex; align-items: center; gap: 10px; font: 12px/1.4 var(--mono); letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--clay-ink); }
+.ship-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.ship-head time { font: 12.5px/1.4 var(--mono); color: var(--ink-3); }
+.ship-build { font-family: var(--wide); font-stretch: 118%; font-weight: 700; letter-spacing: -0.02em; }
+.ship-latest .ship-head { margin-top: 14px; }
+.ship-latest .ship-build { font-size: clamp(34px, 4vw, 48px); line-height: 1; letter-spacing: -0.035em; }
+.ship-changes { list-style: none; margin: 18px 0 0; padding: 0; }
+.ship-changes li { padding: 14px 0; border-top: 1px solid var(--rule); }
+.ship-changes h4 { margin: 0; font-size: 16.5px; font-weight: 650; letter-spacing: -0.005em; line-height: 1.35; }
+.ship-changes p { margin: 6px 0 0; color: var(--ink-2); font-size: 15px; line-height: 1.55;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.ship-shot { grid-column: 2; grid-row: 1 / span 3; margin: 0; align-self: center; }
+.ship-shot img { width: 100%; border-radius: 14px; box-shadow: var(--shot); }
+.ship-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.ship-card { display: flex; flex-direction: column; background: var(--sheet); border-radius: 18px; box-shadow: var(--lift);
+  overflow: hidden; }
+.ship-card > img, .ship-blank { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left;
+  border-bottom: 1px solid var(--rule); }
+.ship-blank { display: grid; place-items: center; background:
+  radial-gradient(120% 90% at 0% 0%, var(--amb-a), transparent 60%), radial-gradient(110% 90% at 100% 100%, var(--amb-b), transparent 60%), var(--paper-2); }
+.ship-blank span { font-family: var(--wide); font-stretch: 125%; font-weight: 800; font-size: 64px; letter-spacing: -0.04em;
+  color: var(--rule-2); }
+.ship-card .ship-head { padding: 18px 20px 0; }
+.ship-card .ship-build { font-size: 19px; }
+.ship-card ul { list-style: none; margin: 10px 0 0; padding: 0 20px 20px; color: var(--ink-2); font-size: 14.5px; line-height: 1.45; }
+.ship-card li { padding: 4px 0 4px 16px; position: relative; }
+.ship-card li::before { content: ""; position: absolute; left: 1px; top: 12px; width: 5px; height: 5px; border-radius: 50%;
+  background: var(--clay); }
+.ship-lines { list-style: none; margin: 28px 0 0; padding: 0; }
+.ship-lines li { display: grid; grid-template-columns: 96px 108px minmax(0, 1fr); gap: 16px; align-items: baseline;
+  padding: 12px 4px; border-top: 1px solid var(--rule); font-size: 15px; color: var(--ink-2); }
+.ship-lines li:last-child { border-bottom: 1px solid var(--rule); }
+.ship-lines .ship-build { font-size: 15px; color: var(--ink); }
+.ship-lines time { font: 12.5px/1.4 var(--mono); color: var(--ink-3); }
+.ship-lines span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* private build */
+.private { margin-top: 120px; padding: 72px 32px; text-align: center; border-radius: 28px; position: relative; overflow: hidden;
+  background: radial-gradient(70% 120% at 50% 0%, var(--clay-wash), transparent 70%), var(--sheet); box-shadow: var(--lift); }
+.private h2 { font-family: var(--wide); font-stretch: 118%; font-weight: 700; letter-spacing: -0.03em;
+  font-size: clamp(30px, 4.2vw, 50px); line-height: 1.04; margin: 16px 0 0; }
+.private p { color: var(--ink-2); max-width: 620px; margin: 18px auto 0; font-size: 18px; }
+.private .lock { width: 52px; height: 52px; margin: 0 auto 6px; border-radius: 16px; display: grid; place-items: center;
+  background: var(--ink); color: var(--on-ink); box-shadow: 0 10px 24px -10px rgba(32, 28, 23, 0.55); }
+.private .lock svg { width: 24px; height: 24px; }
 
 footer { margin-top: 120px; border-top: 1px solid var(--rule); padding: 36px 0 48px; color: var(--ink-3); font-size: 14px; }
 footer .wrap { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
@@ -178,16 +233,26 @@ footer a:hover { color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .rise, .js .stage.rise { opacity: 1; transform: none; transition: none; }
-  .btn { transition: none; }
+  .btn, .pill { transition: none; }
+  .live i::after, .ship-now i::after { animation: none; }
 }
 
+@media (min-width: 861px) and (max-width: 1100px) {
+  .ship-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ship-cards > :nth-child(n+5) { display: none; }
+}
 @media (max-width: 860px) {
   .bar nav { display: none; }
-  .bar .btn { margin-left: auto; }
+  .bar .pill { margin-left: auto; }
   .hero { padding-top: 56px; }
   .feature, .feature.flip { grid-template-columns: 1fr; gap: 28px; padding: 44px 0; }
   .feature.flip .copy { order: 0; }
-  .stats, .more, .parts, .install { grid-template-columns: 1fr; }
+  .stats, .more, .parts, .ship-cards { grid-template-columns: 1fr; }
+  .ship-latest, .ship-latest.has-shot { grid-template-columns: minmax(0, 1fr); padding: 26px 22px 20px; }
+  .ship-shot { grid-column: 1; grid-row: auto; margin-top: 18px; }
+  .ship-lines li { grid-template-columns: 1fr auto; gap: 4px 12px; }
+  .ship-lines span:last-child { grid-column: 1 / -1; white-space: normal; }
+  .private { margin-top: 80px; padding: 52px 22px; }
   .section-head { padding-top: 80px; }
   footer .right { margin-left: 0; }
 }
@@ -202,14 +267,10 @@ footer a:hover { color: var(--ink); }
     <a class="brand" href="#top"><img src="images/folio.svg" alt="">Folio</a>
     <nav aria-label="Sections">
       <a href="#features">Features</a>
+      <a href="#shipped">Shipping log</a>
       <a href="#built">How it's built</a>
-      <a href="#install">Install</a>
-      <a href="https://github.com/THRAUR/folio-releases/releases">Releases</a>
     </nav>
-    <a class="btn ink small" href="https://github.com/THRAUR/folio-releases/releases/latest/download/Folio.dmg">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
-      Download
-    </a>
+    <a class="pill" href="#shipped" aria-label="The latest build, in the shipping log"><span class="live"><i></i></span>Build <!-- latest-build -->303<!-- /latest-build --></a>
   </div>
 </header>
 
@@ -220,13 +281,10 @@ footer a:hover { color: var(--ink); }
     <p class="lead rise">An AI-assisted CRM and outreach assistant. Folio reads your mail, files every conversation,
       drafts your replies and finds new people to write to. Nothing leaves without your OK.</p>
     <div class="cta rise">
-      <a class="btn ink big" href="https://github.com/THRAUR/folio-releases/releases/latest/download/Folio.dmg">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
-        Download for Mac
-      </a>
-      <a class="btn ghost big" href="#built">How it's built</a>
+      <a class="btn ink big" href="#features">See what it does</a>
+      <a class="btn ghost big" href="#shipped">What shipped this week</a>
     </div>
-    <div class="meta rise">Apple silicon · macOS 14 or newer · about&nbsp;100&nbsp;MB</div>
+    <div class="meta rise"><span class="live"><i></i>Shipping</span> · build <!-- latest-build -->303<!-- /latest-build --> on <!-- latest-date -->15 Dec 2026<!-- /latest-date --> · a private build, not for download</div>
     <div class="stage rise">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="images/stage-dark.jpg">
@@ -238,11 +296,11 @@ footer a:hover { color: var(--ink); }
   <section class="about wrap">
     <p class="rise"><b>Folio is a Mac app I designed and built.</b> It runs a salesperson's day by email: the inbox,
       the replies, the follow-ups and the next people to write to.
-      I built it for my own work in business development, where it runs my outreach every day, then made it an app
-      anyone can install.</p>
+      I built it for my own work in business development, where it runs my outreach every day, and I keep improving it
+      almost daily.</p>
     <div class="stats">
-      <div class="stat rise"><div class="n">900+</div><div class="l">automated tests, down to a real mail round trip</div></div>
-      <div class="stat rise"><div class="n">30+</div><div class="l">releases, picked up by installed copies on their own</div></div>
+      <div class="stat rise"><div class="n"><!-- tests -->1,100+<!-- /tests --></div><div class="l">automated tests, down to a real mail round trip</div></div>
+      <div class="stat rise"><div class="n"><!-- releases -->75<!-- /releases --></div><div class="l">releases in <!-- days -->20<!-- /days --> days, each installed by the app itself</div></div>
       <div class="stat rise"><div class="n clay">0</div><div class="l">servers and no account: your data stays on your Mac</div></div>
     </div>
   </section>
@@ -343,11 +401,27 @@ footer a:hover { color: var(--ink); }
       <div class="copy rise">
         <div class="k">Updates</div>
         <h3>Folio updates itself</h3>
-        <p>Every few hours Folio looks for a new build here. It downloads it in resumable pieces, checks its fingerprint,
-          and installs it after your work day, when no email is leaving. What's new shows each change with a picture.</p>
+        <p>Every few hours Folio looks for a new build in a private channel only installed copies can read. It downloads
+          it in resumable pieces, checks its fingerprint, and installs it after your work day, when no email is leaving.
+          What's new shows each change with a picture.</p>
       </div>
       <div class="shot rise"><picture><source media="(prefers-color-scheme: dark)" srcset="images/updates-dark.jpg">
         <img src="images/updates.jpg" width="2200" height="1320" loading="lazy" alt="Folio's What's new screen, with Update now and Later."></picture></div>
+    </div>
+
+    <div class="feature flip wrap">
+      <div class="copy rise">
+        <div class="k">Little Folio</div>
+        <h3>A small friend in the window</h3>
+        <p>The logo as a pixel character sits at the foot of the side panel. He blinks, follows your pointer, waves when
+          you rest on him, and sleeps after your sending hours.</p>
+        <ul>
+          <li>He sits on Ask Folio while it thinks, and flies home when you close it.</li>
+          <li>Away in another app? He keeps the important emails and tells you when you are back.</li>
+          <li>Drag him anywhere: he comes home by parachute, jetpack or a hop.</li>
+        </ul>
+      </div>
+      <div class="shot rise"><img src="images/little-folio.jpg" width="1440" height="900" loading="lazy" alt="Little Folio flying home with his jetpack, to his spot at the foot of the side panel, above the Reply agent."></div>
     </div>
 
     <div class="wrap more">
@@ -356,6 +430,9 @@ footer a:hover { color: var(--ink); }
       <div class="tile rise"><h4>Notes</h4><p>Press <kbd>N</kbd> anywhere and jot it down. Folio gives it a title, a clean page and the right project.</p></div>
       <div class="tile rise"><h4>Campaigns</h4><p>Follow-ups written when they are due, within your sending hours, stopped as soon as the person replies.</p></div>
       <div class="tile rise"><h4>Sharing with a colleague</h4><p>Two Folios, one set of company data, through a folder locked with a password. Nobody is written to twice.</p></div>
+      <div class="tile rise"><h4>Drop any list</h4><p>A spreadsheet, a LinkedIn or Apollo export, names with job titles: read without AI, placed in its companies, with Undo.</p></div>
+      <div class="tile rise"><h4>Waiting to be sent</h4><p>Approved emails line up with their times. Send now, move, spread out or take back, many at once.</p></div>
+      <div class="tile rise"><h4>AI use at a glance</h4><p>Each AI shows what it used today in the top bar, a plan's limits included, with a backup AI ready.</p></div>
       <div class="tile rise"><h4>Keyboard first</h4><p><kbd>⌘K</kbd> finds anything, <kbd>?</kbd> asks Folio, <kbd>G</kbd> then a letter opens a page. Light and dark.</p></div>
     </div>
   </section>
@@ -369,34 +446,38 @@ footer a:hover { color: var(--ink); }
         it looks and the rules it follows.</p>
     </div>
     <div class="wrap diagram rise"><picture><source media="(prefers-color-scheme: dark)" srcset="images/how-its-built-dark.jpg">
-      <img src="images/how-its-built.jpg" width="2200" height="1200" loading="lazy" alt="How Folio is built: a Swift Mac app holding the React screens and the Python engine with SQLite, connected to your mailbox, your choice of AI, and the releases on GitHub."></picture></div>
+      <img src="images/how-its-built.jpg" width="2200" height="1200" loading="lazy" alt="How Folio is built: a Swift Mac app holding the React screens and the Python engine with SQLite, connected to your mailbox, your choice of AI, and its private channel of builds."></picture></div>
     <div class="wrap parts">
       <div class="part rise"><div class="k">Engine</div><h4>Python, Flask, SQLite</h4><p>A JSON API with live updates, IMAP and SMTP. Background work (sorting, drafting, research, sending) runs as jobs kept in the database, so a restart loses nothing.</p></div>
       <div class="part rise"><div class="k">Screens</div><h4>React, TypeScript, Vite</h4><p>Folio's own design system: paper, ink and clay, two themes, calm motion, one job per page.</p></div>
       <div class="part rise"><div class="k">Mac app</div><h4>Swift</h4><p>The window, the Dock badge, notifications, the self-update swap, and speech recognition on the Mac for meeting recordings.</p></div>
       <div class="part rise"><div class="k">AI</div><h4>One call, any provider</h4><p>Claude (a subscription through Claude Code, or a key), ChatGPT through Codex, Gemini, OpenRouter, or a model on the Mac. A model per kind of work, a daily budget, checked answers and a backup AI.</p></div>
       <div class="part rise"><div class="k">Safety</div><h4>Your OK, your Mac</h4><p>Only this Mac can call the engine, and every change needs a header other websites cannot send. Keys stay in a private file. Every change the AI makes can be undone.</p></div>
-      <div class="part rise"><div class="k">Quality and shipping</div><h4>900+ tests, one script to ship</h4><p>Tests cover the rules, the whole demo flow, the API and a real mail round trip. One script builds the app and publishes it; installed copies update themselves.</p></div>
+      <div class="part rise"><div class="k">Quality and shipping</div><h4><!-- tests -->1,100+<!-- /tests --> tests, one script to ship</h4><p>Tests cover the rules, the whole demo flow, the API and a real mail round trip. One script builds the app and ships it to a private channel: installed copies update themselves, and this page follows.</p></div>
     </div>
   </section>
 
-  <section id="install">
+  <section id="shipped">
     <div class="section-head wrap rise">
-      <div class="eyebrow"><i></i>Install</div>
-      <h2>Five minutes, once.</h2>
-      <p>Mac with Apple silicon (M1 or newer) and macOS 14 or newer.</p>
+      <div class="eyebrow"><i></i>Shipping log</div>
+      <h2>Still shipping,<br>almost every day.</h2>
+      <p>Every build below reached the installed copies by itself, with its What's new screen. This list is written by
+        the release script, so it is never out of date.</p>
     </div>
-    <div class="wrap install">
-      <div class="step rise"><h4>Download and drag</h4><p>Open Folio.dmg and drag Folio onto Applications.</p></div>
-      <div class="step rise"><h4>Open Anyway, once</h4><p>Folio is not from the App Store, so macOS asks once: System Settings, Privacy &amp; Security, Open Anyway.</p></div>
-      <div class="step rise"><h4>Try the demo</h4><p>A made-up company with clients and new emails arriving. Every picture on this page comes from it.</p></div>
-    </div>
-    <div class="closing wrap rise">
-      <a class="btn ink big" href="https://github.com/THRAUR/folio-releases/releases/latest/download/Folio.dmg">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
-        Download Folio for Mac
-      </a>
-      <div class="meta">The install guide is on <a href="https://github.com/THRAUR/folio-releases/releases/latest">each release</a>.</div>
+    <div class="wrap ship"><!-- shipped --><article class="ship-latest rise has-shot"><div class="ship-now"><i></i>Latest build</div><div class="ship-head"><span class="ship-build">Build 303</span><time datetime="2026-12-15">15 Dec 2026</time></div><ul class="ship-changes"><li><h4>Little Folio sits on Ask Folio</h4><p>Open Ask Folio and Little Folio flies over and sits on its typing bar. He rides along when you move the box or write more lines, looks thoughtful while Ask Folio works, and flies back to his spot when you close it. Settings, Side panel, Little Folio: When you open Ask Folio.</p></li><li><h4>He tells you about important emails</h4><p>When a new email the Inbox marks important comes in, he says who wrote and what they want in a small bubble, with the email in one sentence under it. Click the bubble to open the email. Only new mail, never what is set aside; while you work in another app it waits for you. Settings, Side panel, Little Folio: Important emails.</p></li><li><h4>New ways to fly and move</h4><p>He now also flies home with a propeller cap, on a paper plane, like a superhero with a cape and goggles, or holding a balloon, and floats down under an umbrella as well as a parachute. Close by he runs or rolls. Now and then he dances or takes a short flight around his spot. Settings, Side panel, Little Folio: A trick shows one on demand.</p></li></ul><figure class="ship-shot"><img src="builds/build-303-1.jpg" loading="lazy" alt="Little Folio sits on Ask Folio"></figure></article><div class="ship-cards"><article class="ship-card rise"><img src="builds/build-301-1.jpg" loading="lazy" alt="Who made Folio"><div class="ship-head"><span class="ship-build">Build 301</span><time datetime="2026-12-15">15 Dec 2026</time></div><ul><li>Who made Folio</li></ul></article><article class="ship-card rise"><div class="ship-blank" aria-hidden="true"><span>299</span></div><div class="ship-head"><span class="ship-build">Build 299</span><time datetime="2026-12-15">15 Dec 2026</time></div><ul><li>Ask Folio uses your research on how a company writes addresses</li></ul></article><article class="ship-card rise"><img src="builds/build-296-1.jpg" loading="lazy" alt="Little Folio lives in your window"><div class="ship-head"><span class="ship-build">Build 296</span><time datetime="2026-12-15">15 Dec 2026</time></div><ul><li>Little Folio lives in your window</li><li>Who covers what</li><li>Ask Folio keeps the table up to date</li></ul></article><article class="ship-card rise"><img src="builds/build-295-1.jpg" loading="lazy" alt="Who covers what, every team"><div class="ship-head"><span class="ship-build">Build 295</span><time datetime="2026-12-15">15 Dec 2026</time></div><ul><li>Who covers what, every team</li><li>The same table in every Folio of the shared book</li><li>Tell Ask Folio who left, joined or moved</li></ul></article><article class="ship-card rise"><div class="ship-blank" aria-hidden="true"><span>292</span></div><div class="ship-head"><span class="ship-build">Build 292</span><time datetime="2026-12-11">11 Dec 2026</time></div><ul><li>Review shows every email waiting to be sent</li><li>Send now, change the time, take back or delete, many at once</li><li>The pause between emails, at the top of the list</li><li>Change a waiting email without losing its place</li></ul></article><article class="ship-card rise"><div class="ship-blank" aria-hidden="true"><span>290</span></div><div class="ship-head"><span class="ship-build">Build 290</span><time datetime="2026-12-11">11 Dec 2026</time></div><ul><li>Any Excel file opens</li><li>Settings, Data and Excel takes any file</li><li>No more false &quot;not signed in&quot;</li></ul></article></div><ol class="ship-lines rise"><li><span class="ship-build">Build 288</span><time datetime="2026-12-11">11 Dec 2026</time><span>Drop reads lists in any shape · A list with no company joins the page you are on</span></li><li><span class="ship-build">Build 286</span><time datetime="2026-12-11">11 Dec 2026</time><span>Ask Folio finishes what you ask · Old Excel files (.xls) work everywhere</span></li><li><span class="ship-build">Build 284</span><time datetime="2026-12-11">11 Dec 2026</time><span>Addresses found while you wait</span></li><li><span class="ship-build">Build 282</span><time datetime="2026-12-11">11 Dec 2026</time><span>See how many address checks you used today · Address checks that ask less · Folio backs off by itself</span></li><li><span class="ship-build">Build 276</span><time datetime="2026-12-10">10 Dec 2026</time><span>Drop keeps &quot;Owner&quot; as the job</span></li><li><span class="ship-build">Build 274</span><time datetime="2026-12-10">10 Dec 2026</time><span>Slides for your meetings, made with Folio · Product cards in any email, laid out as you ask · Ask Folio makes and changes any file</span></li><li><span class="ship-build">Build 260</span><time datetime="2026-12-10">10 Dec 2026</time><span>Names and a website fill in from the page you&#x27;re on, for real this time</span></li><li><span class="ship-build">Build 258</span><time datetime="2026-12-09">9 Dec 2026</time><span>Names and a website fill in from the page you&#x27;re on</span></li><li><span class="ship-build">Build 256</span><time datetime="2026-12-09">9 Dec 2026</time><span>Ask Folio sets your emails&#x27; font and size · Your font, in every email</span></li><li><span class="ship-build">Build 254</span><time datetime="2026-12-09">9 Dec 2026</time><span>Answers end in one line, not a pile of chips</span></li><li><span class="ship-build">Build 252</span><time datetime="2026-12-09">9 Dec 2026</time><span>Files given to Ask Folio are read at once · Templates from a chatbot come out right</span></li><li><span class="ship-build">Build 250</span><time datetime="2026-12-09">9 Dec 2026</time><span>Skip the companies your manager says to leave alone · A new list on Do not contact: Companies to skip</span></li><li><span class="ship-build">Build 248</span><time datetime="2026-12-09">9 Dec 2026</time><span>Lists your colleagues email come in by themselves · The show joins Events and your Calendar · Each list is a filter in Companies</span></li><li><span class="ship-build">Build 246</span><time datetime="2026-12-09">9 Dec 2026</time><span>Give Ask Folio files and whole folders · Templates written elsewhere, ready to use · A template for the companies it suits</span></li></ol><!-- /shipped --></div>
+  </section>
+
+  <section id="private">
+    <div class="wrap private rise">
+      <div class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></div>
+      <div class="eyebrow"><i></i>Private build</div>
+      <h2>Not for download.<br>On purpose.</h2>
+      <p>Folio runs real mailboxes every day, so it is not offered for download and its code is private. Everything on
+        this page is the real app, shown on its made-up demo company.</p>
+      <div class="cta">
+        <a class="btn ink big" href="#features">See what it does</a>
+        <a class="btn ghost big" href="https://github.com/THRAUR">More on GitHub</a>
+      </div>
     </div>
   </section>
 </main>
@@ -404,7 +485,7 @@ footer a:hover { color: var(--ink); }
 <footer>
   <div class="wrap">
     <img src="images/folio.svg" alt="">
-    <span><b>Folio</b>, designed and built by Arthur Danzin. The source code is private; the builds are on GitHub.</span>
+    <span><b>Folio</b>, designed and built by Arthur Danzin. The code and the builds are private; this page follows every release.</span>
     <span class="right"><a href="https://github.com/THRAUR">github.com/THRAUR</a><a href="https://github.com/THRAUR/folio-releases">This page on GitHub</a></span>
   </div>
 </footer>
