@@ -2,6 +2,49 @@
  "first": "2026-11-26",
  "releases": [
   {
+   "version": "1.3.0",
+   "build": 308,
+   "date": "2026-12-15",
+   "changes": [
+    {
+     "title": "Little Folio",
+     "text": "A small Folio lives in your window. He blinks, follows your pointer, sits on Ask Folio while it thinks, and tells you about important emails when you come back from another app. Drag him anywhere: he comes home by parachute, jetpack or a hop.",
+     "picture": "builds/1.3.0-1.jpg",
+     "sha": "fede514d1f87"
+    },
+    {
+     "title": "Who covers what",
+     "text": "Your manager's territory email is read in full: every colleague, their team and their areas, the same table in every Folio of the shared book. Tell Ask Folio who left, joined or moved.",
+     "picture": "builds/1.3.0-2.jpg",
+     "sha": "02c4b5c0f18a"
+    },
+    {
+     "title": "Ask Folio uses your research on addresses",
+     "text": "Paste research about how a company writes its email addresses: Folio writes every guessed address there that way and counts it as backed, with Undo.",
+     "picture": "",
+     "sha": ""
+    },
+    {
+     "title": "Versions, and a Beta channel",
+     "text": "Folio now has versions: a new one every week (1.3, 1.4...), and fixes in between (1.3.1). Settings, Workspace, Updates shows the version you run, and Channel lets you choose Stable, or Beta to try the next version first.",
+     "picture": "",
+     "sha": ""
+    },
+    {
+     "title": "Updates from a private place",
+     "text": "Folio finds its new versions in a private place that only installed copies can read. It is no longer offered for download on a public page.",
+     "picture": "",
+     "sha": ""
+    },
+    {
+     "title": "Who made Folio",
+     "text": "A quiet \"Made by Arthur Danzin\" in the side panel, Settings, the first start and the files Folio makes.",
+     "picture": "",
+     "sha": ""
+    }
+   ]
+  },
+  {
    "version": "1.2.0",
    "build": 292,
    "date": "2026-12-11",
@@ -131,6 +174,6 @@
    ]
   }
  ],
- "tests": 1177,
- "updated": "2026-12-15T05:22:41+00:00"
+ "tests": 1182,
+ "updated": "2026-12-15T05:32:01+00:00"
 }

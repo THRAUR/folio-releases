@@ -4,7 +4,7 @@
 </picture>
 
 <p align="center">
-  <sub>A private build, not for download · Folio <!-- latest-version -->1.2<!-- /latest-version -->, <!-- latest-date -->11 Dec 2026<!-- /latest-date -->, a new version every week</sub><br>
+  <sub>A private build, not for download · Folio <!-- latest-version -->1.3<!-- /latest-version -->, <!-- latest-date -->15 Dec 2026<!-- /latest-date -->, a new version every week</sub><br>
   <a href="https://thraur.github.io/folio-releases/"><b>Website</b></a> ·
   <a href="#what-folio-does">What it does</a> ·
   <a href="#how-its-built">How it's built</a> ·
@@ -23,13 +23,13 @@ almost daily.
 <table>
   <tr>
     <td align="center" width="33%"><h3><!-- tests -->1,100+<!-- /tests --></h3><sub>automated tests, down to a real mail round trip</sub></td>
-    <td align="center" width="33%"><h3>Folio <!-- latest-version -->1.2<!-- /latest-version --></h3><sub>a new version every week since <!-- since -->26 Nov 2026<!-- /since --></sub></td>
+    <td align="center" width="33%"><h3>Folio <!-- latest-version -->1.3<!-- /latest-version --></h3><sub>a new version every week since <!-- since -->26 Nov 2026<!-- /since --></sub></td>
     <td align="center" width="33%"><h3>0 servers</h3><sub>no account: your data stays on your Mac</sub></td>
   </tr>
 </table>
 
 <!-- latest -->
-**Folio 1.2**, 11 Dec 2026: Share Folio with a colleague · Meeting recordings · A fit grade you can check · Ask Folio takes files and makes them · AI use in the top bar · Waiting to be sent. A new version every week since 26 Nov 2026. [Shipping log](https://thraur.github.io/folio-releases/#shipped)
+**Folio 1.3**, 15 Dec 2026: Little Folio · Who covers what · Ask Folio uses your research on addresses · Versions, and a Beta channel · Updates from a private place · Who made Folio. A new version every week since 26 Nov 2026. [Shipping log](https://thraur.github.io/folio-releases/#shipped)
 <!-- /latest -->
 
 ## What Folio does
