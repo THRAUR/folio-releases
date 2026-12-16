@@ -2,6 +2,37 @@
  "first": "2026-11-26",
  "releases": [
   {
+   "version": "1.3.1",
+   "build": 312,
+   "date": "2026-12-16",
+   "changes": [
+    {
+     "title": "New versions arrive within seconds",
+     "text": "Folio now looks for a new version every 2 minutes instead of every few hours, when it opens and soon after your Mac wakes. Each release also sends a short signal that tells every installed Folio to look at once, so a new version is found seconds after it is out. Settings, Workspace, Updates has a switch for it, \"Hear new versions at once\".",
+     "picture": "",
+     "sha": ""
+    },
+    {
+     "title": "The AI stays the same while it works",
+     "text": "While an AI is doing a job (sorting new email, writing a reply, an Ask Folio conversation), the service and model that do each kind of work can no longer be changed. Settings, AI shows them held, says which job is running, and frees them by itself as soon as it is done, so a job is never handed to another AI halfway.",
+     "picture": "",
+     "sha": ""
+    },
+    {
+     "title": "Attachments open and download everywhere",
+     "text": "Every file Folio shows opens with your Mac's own app (click its name) or saves in Downloads (the arrow beside it): in the Inbox, including the earlier emails of a conversation, in Review, in Waiting to be sent and in a project's emails. An email's file is fetched once from your mailbox and kept for two weeks. A program or a script that came by email is only ever saved, never opened.",
+     "picture": "",
+     "sha": ""
+    },
+    {
+     "title": "Try new versions first, if you like",
+     "text": "Settings, Workspace, Updates, Channel: choose Beta to get each new version early, as Apple's beta updates do, or stay on Stable for finished versions only. Going back to Stable keeps the beta you have until the next finished version passes it.",
+     "picture": "",
+     "sha": ""
+    }
+   ]
+  },
+  {
    "version": "1.3.0",
    "build": 308,
    "date": "2026-12-15",
@@ -174,6 +205,6 @@
    ]
   }
  ],
- "tests": 1182,
- "updated": "2026-12-15T05:32:01+00:00"
+ "tests": 1208,
+ "updated": "2026-12-16T03:23:10+00:00"
 }

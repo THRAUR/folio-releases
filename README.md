@@ -4,7 +4,7 @@
 </picture>
 
 <p align="center">
-  <sub>Folio <!-- latest-version -->1.3<!-- /latest-version -->, released <!-- latest-date -->15 Dec 2026<!-- /latest-date --> · a new version every week · a private build, not for download</sub><br>
+  <sub>Folio <!-- latest-version -->1.3.1<!-- /latest-version -->, released <!-- latest-date -->16 Dec 2026<!-- /latest-date --> · a new version every week · a private build, not for download</sub><br>
   <a href="https://thraur.github.io/folio-releases/"><b>See the live page</b></a> ·
   <a href="#what-it-does">What it does</a> ·
   <a href="https://thraur.github.io/folio-releases/#shipped">Shipping log</a>
@@ -24,7 +24,7 @@ Little Folio, the app's pixel mascot, is waiting on [the live page](https://thra
   <tr>
     <td align="center" width="25%"><h3>2 people</h3><sub>use it every working day: me and a colleague</sub></td>
     <td align="center" width="25%"><h3>76</h3><sub>releases in 20 days, <!-- since -->26 Nov 2026<!-- /since --> to 15 Dec 2026</sub></td>
-    <td align="center" width="25%"><h3><!-- tests -->1,100+<!-- /tests --></h3><sub>automated tests, including a real mail round trip</sub></td>
+    <td align="center" width="25%"><h3><!-- tests -->1,200+<!-- /tests --></h3><sub>automated tests, including a real mail round trip</sub></td>
     <td align="center" width="25%"><h3>219</h3><sub>commits, on 14 of those 20 days</sub></td>
   </tr>
 </table>
@@ -90,7 +90,7 @@ one new version a week, with fixes in between. Since 1.1, Folio updates itself a
 leaving. One command builds, checks and releases Folio, then rewrites this page.
 
 <!-- latest -->
-**Folio 1.3**, 15 Dec 2026: Little Folio · Who covers what · Ask Folio uses your research on addresses · Versions, and a Beta channel · Updates from a private place · Who made Folio. A new version every week since 26 Nov 2026. [Shipping log](https://thraur.github.io/folio-releases/#shipped)
+**Folio 1.3**, 15 Dec 2026: Little Folio · Who covers what · Ask Folio uses your research on addresses · Versions, and a Beta channel · Updates from a private place · Who made Folio. Since then: 1.3.1. A new version every week since 26 Nov 2026. [Shipping log](https://thraur.github.io/folio-releases/#shipped)
 <!-- /latest -->
 
 ## Little Folio
@@ -109,7 +109,7 @@ always finds his way home, by parachute, jetpack or a hop.
 | | |
 | --- | --- |
 | **Stack** | Python, React and TypeScript, Swift. |
-| **Tests** | <!-- tests -->1,100+<!-- /tests --> automated tests, including the whole demo flow and a real mail round trip. |
+| **Tests** | <!-- tests -->1,200+<!-- /tests --> automated tests, including the whole demo flow and a real mail round trip. |
 | **Releases** | One command builds, checks and releases. Betas run on my Mac first. |
 | **Pace** | 219 commits between <!-- since -->26 Nov 2026<!-- /since --> and 15 Dec 2026, on 14 of those 20 days. |
 | **Data** | Local first. No Folio server, no account. Mail, companies and deals stay on the Mac. |
